@@ -497,6 +497,25 @@ button.mini-wrap:active { background: var(--row-press); }
 .fwd .sfield { flex: none; }
 .fwd .empty { grid-column: 1 / -1; padding: 12px 4px; }
 
+/* Do Not Disturb in chats (Version 2) */
+.sic { width: 1.15em; height: 1.15em; flex: none; }
+.ch-head2 { flex: none; background: #161616; border-bottom: 0.5px solid #2C2C2E; padding: 6px 12px 10px 2px; display: flex; flex-direction: column; gap: 10px; }
+.ch-top { display: flex; align-items: center; gap: 8px; }
+.ch-top .avw { width: 52px; height: 52px; }
+.ch-who { flex: 1; min-width: 0; }
+.ch-who .ch-name { display: block; }
+.ch-st { display: flex; align-items: center; gap: 6px; font-size: calc(18px * var(--ts)); line-height: 1.3; color: #E5E5EA; }
+.ch-st.dnd { color: #FF6B6B; font-weight: 600; }
+.ch-st.dnd svg { color: var(--red); }
+.ch-st.dnd .bell { background: var(--red); color: #fff; border-radius: 6px; padding: 2px; width: 1.25em; height: 1.25em; }
+.ch-calls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: 12px; }
+.ch-calls .ch-btn { justify-content: center; height: 52px; font-size: calc(19px * var(--ts)); }
+.b-icons { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: -3px; }
+.b-icons svg { width: 22px; height: 22px; }
+.b-icons .bell { background: var(--red); color: #fff; border-radius: 6px; padding: 2px; width: 24px; height: 24px; }
+.dnd-note { flex: none; margin: 10px 12px 0; background: #2C2C2E; color: #E5E5EA; border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: calc(18px * var(--ts)); line-height: 1.35; }
+.dnd-note svg { width: 24px; height: 24px; flex: none; margin-top: 1px; color: #C7C7CC; }
+
 /* Test mode: no facilitator controls; a hidden corner reveals Start over */
 body.test .meta, body.test .where, body.test .nametest, body.test .replay { display: none !important; }
 .corner { position: absolute; top: 0; left: 0; width: 72px; height: 47px; z-index: 10; background: transparent; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -715,6 +734,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     { id: 'patel', name: 'Dr. Patel', rel: 'Doctor', she: 'they', last: 'Your next check-up is on the 4th.', when: 'Yesterday' }
   ];
   const PEOPLE = Object.fromEntries([...FAV, ...RECENT].map((p) => [p.id, p]));
+  // Small sun / moon icons for status lines (same art as the Calls cards)
+  const skyIcon = (p) => (p.part === 'Night' ? I.moon : I.sun).replace('class="fsky"', 'class="sic"');
 
   /* ---------- State ---------- */
   const st = {
@@ -1020,8 +1041,10 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   }
   function simpleChats() {
     if (ui.searching) return searchBar() + `<div id="results">${results(ui.query)}</div>`;
-    const r = (p) => `<button class="brow" data-act="openchat-${p.id}" aria-label="Chat with ${p.name}. ${esc(p.last)}">${avatar(p.id, 'circle')}
-        <div class="s-main"><div class="b-name2">${p.name}</div><div class="b-msg">${esc(p.last)}</div></div>
+    const dndIcons = (p) => V2() && p.dnd ? `<span class="b-icons" aria-hidden="true">${skyIcon(p)}${I.bellOff.replace('<svg', '<svg class="bell"')}</span>` : '';
+    const dndLabel = (p) => V2() && p.dnd ? ` Do Not Disturb on. ${p.time}, ${p.part.toLowerCase()} for ${pron(p).o}.` : '';
+    const r = (p) => `<button class="brow" data-act="openchat-${p.id}" aria-label="Chat with ${p.name}.${dndLabel(p)} ${esc(p.last)}">${avatar(p.id, 'circle')}
+        <div class="s-main"><div class="b-name2">${p.name}${dndIcons(p)}</div><div class="b-msg">${esc(p.last)}</div></div>
         <span class="b-time">${p.when}</span></button>`;
     return searchBar() + `<h1 class="d-title">Chats</h1>
       <div class="sec-s">Your people</div>${FAV.map(r).join('')}
@@ -1528,6 +1551,21 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     // During a call (Version 2) the call buttons are hidden: the call is in the small window.
     const callBtns = V2() && st.call ? '' : `<button class="ch-btn" data-act="call-${id}" aria-label="Call ${p.name}">${I.call}Call</button>
         <button class="ch-btn" data-act="video-${id}" aria-label="Video call ${p.name}">${I.video}Video</button>`;
+    if (V2()) {
+      // Same time and Do Not Disturb info as the Calls cards
+      const status = p.time ? `<div class="ch-st">${skyIcon(p)}<span>${p.time} · ${p.part}</span></div>` : '';
+      const dnd = p.dnd ? `<div class="ch-st dnd">${I.bellOff.replace('<svg', '<svg class="sic bell"')}<span>Do Not Disturb on</span></div>` : '';
+      const note = p.dnd ? `<div class="dnd-note" role="note">${I.bellOff}<span>${p.name} has Do Not Disturb on. Your message will wait until ${pron(p).s} is free.</span></div>` : '';
+      return `<div class="ch-head2">
+          <div class="ch-top">
+            <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
+            ${avatar(id, 'circle')}
+            <div class="ch-who"><span class="ch-name">${p.name}</span>${status}${dnd}</div>
+          </div>
+          ${callBtns ? `<div class="ch-calls">${callBtns}</div>` : ''}
+        </div>${note}
+        <div class="ch-list" id="chlist" aria-live="polite">${msgs}</div>${bottom}`;
+    }
     return `<div class="ch-head">
         <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
         ${avatar(id, 'circle')}<div class="ch-name">${p.name}</div>
