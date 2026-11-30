@@ -414,6 +414,11 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
 .promo-x { width: 44px; height: 44px; border: 0; background: transparent; color: #8E8E93; display: grid; place-items: center; margin: 6px 4px 0 0; cursor: pointer; flex: none; }
 .promo-x svg { width: 15px; height: 15px; }
 
+/* Test mode: no facilitator controls; a hidden corner reveals Start over */
+body.test .meta, body.test .where, body.test .nametest, body.test .replay { display: none !important; }
+.corner { position: absolute; top: 0; left: 0; width: 72px; height: 47px; z-index: 10; background: transparent; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+.secret { position: absolute; top: 8px; left: 16px; z-index: 11; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #636366; background: #2C2C2E; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+
 /* Screen sharing bar */
 .sharebar { position: absolute; top: 47px; left: 0; right: 0; height: 60px; z-index: 8; background: var(--red); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 16px; font-size: 18px; font-weight: 700; }
 .sharebar .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pulse 1.2s ease-in-out infinite; flex: none; }
@@ -473,6 +478,8 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
     <div class="sharebar" id="sharebar" role="status" hidden></div>
     <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
     <div class="home" aria-hidden="true"></div>
+    <div class="corner" id="corner" aria-hidden="true" hidden></div>
+    <button class="secret" id="secret" type="button" hidden>Start over</button>
   </div>
 </div>
 
@@ -632,6 +639,8 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
   const T = {};
   let micTimer, toastTimer;
   const eff = () => st.simple && !st.before;
+  // Test mode: ?test=1 (local file or server) or #test (artifact links only pass a plain #name).
+  const TEST = /[?&]test=1(&|$)/.test(location.search) || location.hash === '#test';
   const N = () => st.svName;
   const NS = () => st.svName.split(' ')[0];
 
@@ -1349,7 +1358,7 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
     $('v-before').setAttribute('aria-pressed', st.before);
     $('v-after').setAttribute('aria-pressed', !st.before);
     document.querySelectorAll('#jump button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k));
-    try { const h = k ? '#screen-' + k.toLowerCase() : ''; if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch (e) {}
+    if (!TEST) try { const h = k ? '#screen-' + k.toLowerCase() : ''; if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch (e) {}
   }
 
   function resetSearch() { clearTimeout(micTimer); Object.assign(ui, { searching: false, query: '', listening: false, heard: null }); }
@@ -1571,14 +1580,36 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
 
   $('v-before').addEventListener('click', () => { st.before = true; resetSearch(); render(); });
   $('v-after').addEventListener('click', () => { st.before = false; render(); });
-  $('restart').addEventListener('click', () => {
+  function resetAll() {
     clearCall(); resetSearch(); resetCall(); closeChat();
-    Object.assign(st, { before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View', tabs: { updates: false, communities: false }, call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true });
+    try { speechSynthesis.cancel(); } catch (e) {}
+    Object.assign(st, {
+      before: false, simple: false, svName: 'Simple View', tabs: { updates: false, communities: false },
+      call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true,
+      // Test mode starts on standard Chats with the Try Simple View banner; the demo starts in Settings.
+      tab: TEST ? 'chats' : 'you', sheet: TEST ? null : ['root']
+    });
     $toast.classList.add('hide');
+    $page.scrollTop = 0;
     render();
+  }
+  $('restart').addEventListener('click', resetAll);
+
+  // Hidden reset for test sessions: tap the top-left corner 3 times to show Start over.
+  const $corner = $('corner'), $secret = $('secret');
+  let taps = 0, tapTimer, secretTimer;
+  $corner.addEventListener('click', () => {
+    taps++; clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 3) {
+      taps = 0; $secret.hidden = false;
+      clearTimeout(secretTimer); secretTimer = setTimeout(() => { $secret.hidden = true; }, 6000);
+    }
   });
+  $secret.addEventListener('click', () => { $secret.hidden = true; resetAll(); });
   $('jump').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) jump(b.dataset.go); });
   function fromHash() {
+    if (TEST) return false;
     const m = /^#screen-([abcdfgh])$/.exec(location.hash);
     if (m) { jump(m[1].toUpperCase()); return true; }
     return false;
@@ -1593,6 +1624,11 @@ button.brow { width: 100%; border: 0; background: transparent; color: inherit; t
   }
   window.addEventListener('resize', fit);
   fit();
-  if (!fromHash()) render();
+  if (TEST) {
+    document.body.classList.add('test');
+    $corner.hidden = false;
+    fit();
+    resetAll();
+  } else if (!fromHash()) render();
 })();
 </script>
