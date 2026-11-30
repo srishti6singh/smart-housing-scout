@@ -340,6 +340,69 @@ button { font-family: var(--font); color: inherit; }
 .gb.hl { animation: hlpulse 1.2s ease-in-out infinite; }
 @keyframes hlpulse { 50% { box-shadow: 0 0 0 6px #FFD60A, 0 0 0 10px rgba(0,0,0,.55); } }
 
+/* ---------- Chat (Screen H + standard chat) ---------- */
+button.brow { width: 100%; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font-family: var(--font); }
+#chat { position: absolute; top: 47px; left: 0; right: 0; bottom: 0; z-index: 4; background: #0B0B0B; display: flex; flex-direction: column; }
+.sharing #chat { top: 107px; }
+.ch-head { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 10px 8px 2px; border-bottom: 0.5px solid #2C2C2E; background: #161616; }
+.ch-back { width: 44px; height: 48px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
+.ch-back svg { width: 14px; height: 24px; }
+.ch-head .avw { width: 40px; height: 40px; }
+.ch-name { flex: 1; min-width: 0; font-size: 24px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-btn { height: 48px; border-radius: 12px; border: 0; background: var(--go); color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 5px; padding: 0 11px; cursor: pointer; flex: none; }
+.ch-btn svg { width: 20px; height: 20px; }
+.ch-list { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: none; }
+.bub { max-width: 86%; border-radius: 18px; padding: 12px 14px; font-size: 20px; line-height: 1.35; overflow-wrap: anywhere; }
+.bub.them { align-self: flex-start; background: #262727; border-bottom-left-radius: 6px; }
+.bub.me { align-self: flex-end; background: #14533A; border-bottom-right-radius: 6px; }
+.bub time { display: block; font-size: 14px; color: #A1A1A6; margin-top: 4px; }
+.bub.me time { color: #B5D6C5; text-align: right; }
+.lbtn { margin-top: 10px; height: 44px; border-radius: 12px; border: 0; background: #3A3A3C; color: #fff; font-size: 17px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; cursor: pointer; }
+.lbtn svg { width: 20px; height: 20px; }
+.lbtn.on { background: #0F2A1B; color: var(--green); }
+.voice { display: flex; align-items: center; gap: 10px; min-width: 230px; }
+.vplay { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: #000; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
+.vplay svg { width: 22px; height: 22px; }
+.wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; }
+.wave i { flex: 1; max-width: 3px; border-radius: 2px; background: #8E8E93; }
+.vlen { font-size: 16px; color: #C7C7CC; font-variant-numeric: tabular-nums; }
+.vtext { margin-top: 8px; font-size: 20px; }
+.ch-bar { flex: none; display: flex; gap: 8px; padding: 10px 12px 30px; background: #161616; border-top: 0.5px solid #2C2C2E; }
+.ch-input { flex: 1; min-width: 0; height: 56px; border-radius: 14px; border: 0; background: #262727; color: #fff; font: 20px var(--font); padding: 0 14px; }
+.ch-input::placeholder { color: #8E8E93; }
+.ch-speak { height: 56px; border-radius: 14px; border: 0; background: var(--go); color: #fff; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 6px; padding: 0 16px; cursor: pointer; flex: none; }
+.ch-speak svg { width: 24px; height: 24px; }
+.recpanel { flex: none; background: #161616; border-top: 0.5px solid #2C2C2E; padding: 12px 12px 30px; display: flex; flex-direction: column; gap: 10px; }
+.rec-words { min-height: 58px; background: #262727; border-radius: 14px; padding: 13px 14px; font-size: 21px; line-height: 1.35; }
+.rec-words.empty { color: #8E8E93; }
+.rec-bar { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; padding: 0 4px; }
+.rec-dot { width: 14px; height: 14px; border-radius: 50%; background: #FF3B30; animation: pulse 1s ease-in-out infinite; }
+.rec-time { font-variant-numeric: tabular-nums; color: #C7C7CC; }
+.rec-btns { display: flex; flex-direction: column; gap: 8px; }
+.rec-btns.nudge .chbtn:not(.text) { animation: nudge 1.2s ease-in-out 1; }
+@keyframes nudge { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.04); box-shadow: 0 0 0 5px rgba(37,211,102,.5); } 70% { transform: scale(1); } }
+/* Standard chat (Before) */
+.sc-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 16px 8px 2px; background: #1C1C1E; }
+.sc-head .avw { width: 36px; height: 36px; }
+.sc-n { font-size: 17px; font-weight: 600; }
+.sc-s { font-size: 12px; color: #8E8E93; }
+.sc-ic { width: 28px; height: 28px; color: #fff; flex: none; }
+.sc-list { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; background-color: #0B0B0B; background-image: radial-gradient(#1D1D1F 1.2px, transparent 1.2px); background-size: 22px 22px; scrollbar-width: none; }
+.sb { max-width: 78%; border-radius: 10px; padding: 6px 10px; font-size: 16px; line-height: 1.3; }
+.sb.them { align-self: flex-start; background: #262727; }
+.sb.me { align-self: flex-end; background: #144D37; }
+.sb time { font-size: 11px; color: #A1A1A6; margin-left: 8px; float: right; margin-top: 6px; }
+.sb .voice { min-width: 200px; gap: 8px; }
+.sb .vplay { width: 28px; height: 28px; background: transparent; color: #C7C7CC; }
+.sb .vplay svg { width: 18px; height: 18px; }
+.sb .wave { height: 20px; }
+.sc-bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px 30px; background: #1C1C1E; }
+.sc-bar svg { width: 24px; height: 24px; color: #fff; flex: none; }
+.sc-in { flex: 1; height: 36px; border-radius: 18px; background: #2C2C2E; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; }
+.sc-in svg { width: 20px; height: 20px; color: #C7C7CC; }
+.sc-mic { width: 40px; height: 40px; border-radius: 50%; background: var(--green); display: grid; place-items: center; flex: none; }
+.sc-mic svg { color: #000; width: 22px; height: 22px; }
+
 /* Try Simple View banner (standard Chats) */
 .promo { margin: 0 16px 14px; background: #1C1C1E; border-radius: 16px; display: flex; align-items: flex-start; }
 .promo-main { flex: 1; min-width: 0; display: flex; gap: 14px; align-items: center; padding: 14px 0 14px 18px; border: 0; background: transparent; color: #fff; text-align: left; cursor: pointer; border-radius: 16px; }
@@ -389,6 +452,7 @@ button { font-family: var(--font); color: inherit; }
     <button type="button" data-go="D">D · Calls</button>
     <button type="button" data-go="F">F · Ringing</button>
     <button type="button" data-go="G">G · In call</button>
+    <button type="button" data-go="H">H · Chat</button>
   </div>
   <button type="button" class="plain" id="restart">Start over</button>
 </div>
@@ -403,6 +467,7 @@ button { font-family: var(--font); color: inherit; }
     <div id="tabbar"></div>
     <div class="peek" id="peek" aria-hidden="true" hidden></div>
     <div class="sheet" id="sheet" hidden></div>
+    <div id="chat" hidden></div>
     <div id="call" hidden></div>
     <div id="modal"></div>
     <div class="sharebar" id="sharebar" role="status" hidden></div>
@@ -730,9 +795,9 @@ button { font-family: var(--font); color: inherit; }
       <h1 class="big-title">${title}</h1>`;
   }
   function stdChats() {
-    const rows = FAV.map((p) => `<div class="srow">${avatar(p.id, 'circle')}
+    const rows = FAV.map((p) => `<button class="srow" data-act="openchat-${p.id}">${avatar(p.id, 'circle')}
         <div class="s-main"><div class="s-top"><span class="s-name">${p.name}</span><span class="s-time">${p.when}</span></div><div class="s-msg">${esc(p.last)}</div></div>
-      </div>`).join('');
+      </button>`).join('');
     const promo = st.promoSeen || st.before ? '' : `<div class="promo">
         <button class="promo-main" data-act="promo-open">
           <span class="promo-ic">${aa}</span>
@@ -780,9 +845,9 @@ button { font-family: var(--font); color: inherit; }
   }
   function simpleChats() {
     if (ui.searching) return searchBar() + `<div id="results">${results(ui.query)}</div>`;
-    const r = (p) => `<div class="brow">${avatar(p.id, 'circle')}
+    const r = (p) => `<button class="brow" data-act="openchat-${p.id}" aria-label="Chat with ${p.name}. ${esc(p.last)}">${avatar(p.id, 'circle')}
         <div class="s-main"><div class="b-name2">${p.name}</div><div class="b-msg">${esc(p.last)}</div></div>
-        <span class="b-time">${p.when}</span></div>`;
+        <span class="b-time">${p.when}</span></button>`;
     return searchBar() + `<h1 class="d-title">Chats</h1>
       <div class="sec-s">Your people</div>${FAV.map(r).join('')}
       <div class="sec-s" style="margin-top:18px">Others</div>${RECENT.map(r).join('')}<div style="height:16px"></div>`;
@@ -844,51 +909,69 @@ button { font-family: var(--font); color: inherit; }
 
   /* Help problems: each can be fixed in one step or walked through */
   const speakerX = F('<path d="M3 9.5h4l5-4v13l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
+  function pron(p) {
+    return p.she === 'she' ? { s: 'she', o: 'her', ps: 'her' } : p.she === 'he' ? { s: 'he', o: 'him', ps: 'his' } : { s: 'they', o: 'them', ps: 'their' };
+  }
+  // need(): 'variant' when something is wrong and can be fixed, null when it already looks fine.
+  // Choosing a problem never changes the camera or microphone by itself.
   function problems() {
-    const p = callee(), n = p.name, pr = p.she === 'they' ? 'they' : p.she;
+    const p = callee(), n = p.name, w = pron(p);
     return {
       cantsee: {
         label: `${n} can't see me`, icon: I.camoff,
-        done: `Done. Your camera is on. ${n} can see you now.`,
-        setup: () => { cs.camOff = true; cs.wrongCam = false; },
-        fix: () => { cs.camOff = false; cs.wrongCam = false; },
-        steps: [
+        need: () => cs.camOff ? 'off' : cs.wrongCam ? 'flipped' : null,
+        okText: `Your camera is on. ${n} should see you. If ${w.s} still can't, ask ${w.o} to check ${w.ps} screen.`,
+        done: (v) => v === 'flipped' ? `Done. Your front camera is on. ${n} can see you now.` : `Done. Your camera is on. ${n} can see you now.`,
+        fix: () => { cs.camOff = false; cs.wrongCam = false; if (cs.banner === 'wrong') cs.banner = null; },
+        steps: (v) => v === 'flipped' ? [
+          { t: "Tap the button at the top right that says More. I've drawn a box around it.", target: 'more' },
+          { t: "Tap Flip camera. I've drawn a box around it.", target: 'more-flip' }
+        ] : [
           { t: "Tap the button at the bottom that says Camera. I've drawn a box around it.", target: 'g-cam' },
           { t: `Look at the small picture at the top right. If you see your face, ${n} can see you too.`, target: 'g-self' }
         ]
       },
       canthear: {
         label: `I can't hear ${n}`, icon: speakerX,
-        done: `Done. The sound is turned up. You should hear ${n} now.`,
-        setup: () => {}, fix: () => {},
-        steps: [
+        need: () => 'always', okText: '',
+        done: () => `Done. The sound is turned up. You should hear ${n} now.`,
+        fix: () => {},
+        steps: () => [
           { t: 'Press the top button on the side of your phone a few times. That makes the sound louder.' },
           { t: `Ask ${n} to say something. If you still can't hear, tap Help again.` }
         ]
       },
       cantbeheard: {
         label: `${n} can't hear me`, icon: I.micoff,
-        done: `Done. Your microphone is on. ${n} can hear you now.`,
-        setup: () => { cs.muted = true; },
+        need: () => cs.muted ? 'muted' : null,
+        okText: `Your microphone is on. ${n} should hear you. If ${w.s} still can't, ask ${w.o} to check ${w.ps} sound.`,
+        done: () => `Done. Your microphone is on. ${n} can hear you now.`,
         fix: () => { cs.muted = false; },
-        steps: [
+        steps: () => [
           { t: "Tap the button at the bottom that says Unmute. I've drawn a box around it.", target: 'g-mute' },
-          { t: `Say hello to ${n} to check ${pr} can hear you.` }
+          { t: `Say hello to ${n} to check ${w.s} can hear you.` }
         ]
       },
       end: {
         label: 'How do I end the call?', icon: I.endc,
-        done: '', setup: () => {}, fix: () => endCall(),
-        steps: [{ t: "Tap the red button at the bottom right that says End call. I've drawn a box around it.", target: 'end' }]
+        need: () => 'always', okText: '', done: () => '', fix: () => endCall(),
+        steps: () => [{ t: "Tap the red button at the bottom right that says End call. I've drawn a box around it.", target: 'end' }]
       }
     };
   }
-  const guideStep = () => cs.guide && !cs.guide.done ? problems()[cs.guide.problem].steps[cs.guide.step] : null;
+  function openProblem(k) {
+    const P = problems()[k], v = P.need();
+    clearTimeout(T.helpMic); cs.helpListening = false;
+    cs.problem = k; cs.problemVariant = v;
+    cs.sheet = v === null ? 'okinfo' : 'choice';
+    renderCall();
+  }
+  const guideSteps = () => problems()[cs.guide.problem].steps(cs.guide.variant);
+  const guideStep = () => cs.guide && !cs.guide.done ? guideSteps()[cs.guide.step] : null;
   const hlTarget = () => { const s = guideStep(); return s ? s.target : null; };
   function speakStep() { const s = guideStep(); if (s && st.readSteps) say(s.t); }
   function guideNext() {
-    const P = problems()[cs.guide.problem];
-    if (cs.guide.step < P.steps.length - 1) { cs.guide.step++; renderCall(); speakStep(); return; }
+    if (cs.guide.step < guideSteps().length - 1) { cs.guide.step++; renderCall(); speakStep(); return; }
     cs.guide = { done: true }; renderCall();
     if (st.readSteps) say('Well done.');
     clearTimeout(T.guide); T.guide = setTimeout(() => { if (cs.guide && cs.guide.done) { cs.guide = null; renderCall(); } }, 2500);
@@ -904,7 +987,7 @@ button { font-family: var(--font); color: inherit; }
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
   function startCall(id, mode) {
-    clearCall(); resetCall();
+    clearCall(); resetCall(); stopRec(); chatUI.rec = null;
     st.call = { id, mode: mode || 'video' }; st.phase = 'ringing'; st.dnd = null;
     render();
     T.connect = setTimeout(connect, 4000);
@@ -986,9 +1069,9 @@ button { font-family: var(--font); color: inherit; }
     let guide = '';
     if (cs.guide && cs.guide.done) guide = `<div class="msg ok" role="status">${I.check}Well done.</div>`;
     else if (cs.guide) {
-      const P = problems()[cs.guide.problem], s = P.steps[cs.guide.step], last = cs.guide.step === P.steps.length - 1;
+      const steps = guideSteps(), s = steps[cs.guide.step], last = cs.guide.step === steps.length - 1;
       guide = `<div class="msg guide" role="status">
-          <p><b>Step ${cs.guide.step + 1} of ${P.steps.length}:</b> ${s.t}</p>
+          <p><b>Step ${cs.guide.step + 1} of ${steps.length}:</b> ${s.t}</p>
           <div class="three">
             <button class="tbtn" data-act="guide-repeat">${I.speaker}Repeat</button>
             <button class="tbtn" data-act="guide-next">${last ? 'Finish' : 'Next step'}</button>
@@ -1005,7 +1088,7 @@ button { font-family: var(--font); color: inherit; }
       <div class="g-top">
         <div class="g-bar">
           <div><div class="g-n">${p.name}</div><div class="g-t" id="timer" aria-label="Call time">${fmt()}</div></div>
-          <button class="morep" data-act="more">${I.dots}More</button>
+          <button class="morep${hc('more')}" data-act="more">${I.dots}More</button>
         </div>
         ${guide}${banner}
         <div class="g-self${hc('g-self')}" ${hl === 'g-self' ? 'data-act="g-self" role="button" tabindex="0" aria-label="Your picture"' : ''}>${self}</div>
@@ -1035,7 +1118,7 @@ button { font-family: var(--font); color: inherit; }
         </div></div>`;
     }
     if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'more') {
-      const r = (act, ic, t) => `<button class="crow" data-act="${act}">${ic}${t}</button>`;
+      const r = (act, ic, t) => `<button class="crow${hlTarget() === act ? ' hl' : ''}" data-act="${act}">${ic}${t}</button>`;
       return `<div class="dscrim bottom" data-act="sheet-scrim"><div class="csheet" role="dialog" aria-modal="true" aria-labelledby="more-t">
           <div class="grab" aria-hidden="true"></div><h2 id="more-t">More</h2>
           ${r('more-add', I.addp, 'Add a person')}
@@ -1061,6 +1144,23 @@ button { font-family: var(--font); color: inherit; }
           <button class="closebtn" data-act="csheet-close">Close</button>
         </div></div>`;
     }
+    if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'okinfo') {
+      const P = problems()[cs.problem];
+      return `<div class="dscrim bottom" data-act="sheet-scrim"><div class="csheet" role="dialog" aria-modal="true" aria-labelledby="ok-t">
+          <div class="grab" aria-hidden="true"></div><h2 id="ok-t">${P.label}</h2>
+          <div class="msg ok" style="align-items:flex-start">${I.check}<span>${P.okText}</span></div>
+          <button class="crow" data-act="ok-listen">${I.speaker}Listen</button>
+          <button class="chbtn text" data-act="choice-back">Back</button>
+          <button class="closebtn" data-act="csheet-close">Close</button>
+        </div></div>`;
+    }
+    if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'endconfirm') {
+      return `<div class="dscrim"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="ec-t">
+          <p id="ec-t">End the call with ${callee().name}?</p>
+          <button class="b1" style="background:var(--red)" data-act="endc-yes">Yes, end call</button>
+          <button class="b2" data-act="endc-no">No, stay</button>
+        </div></div>`;
+    }
     if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'choice') {
       const P = problems()[cs.problem];
       return `<div class="dscrim bottom" data-act="sheet-scrim"><div class="csheet" role="dialog" aria-modal="true" aria-labelledby="ch-t">
@@ -1083,6 +1183,116 @@ button { font-family: var(--font); color: inherit; }
     return '';
   }
 
+  /* ---------- Chat: Screen H (Simple View) and the standard chat ---------- */
+  const $chat = $('chat');
+  const play = F('<path d="M7 4.5v15l12.5-7.5z"/>');
+  const pause = F('<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>');
+  const sticker = S('<path d="M20 12.5V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h5.5z"/><path d="M12.5 20c0-4 3.5-7.5 7.5-7.5"/>', 'stroke-width="1.8"');
+  const THREADS = {
+    mary: [
+      { from: 'them', text: 'Landed safely! Very tired.', time: '6:02 PM' },
+      { from: 'me', text: 'So glad. Sleep well, love.', time: '6:10 PM' },
+      { from: 'them', voice: true, len: '0:07', text: 'Hi Mumma, call me when you are free.', time: '6:15 PM' },
+      { from: 'them', text: 'Love you Mum, talk tomorrow!', time: '6:16 PM' }
+    ],
+    emma: [
+      { from: 'them', text: 'Hi Grandma! I got the card.', time: '9:58 AM' },
+      { from: 'them', voice: true, len: '0:05', text: 'Thank you so much, I love it.', time: '10:01 AM' },
+      { from: 'them', text: 'Can we video call on Sunday?', time: '10:02 AM' }
+    ]
+  };
+  function thread(id) {
+    if (!THREADS[id]) {
+      const p = PEOPLE[id];
+      THREADS[id] = [{ from: 'me', text: 'Hello! How are you?', time: 'Yesterday' }, { from: 'them', text: p.last, time: p.when }];
+    }
+    return THREADS[id];
+  }
+  const wave = (seed, n = 26) => Array.from({ length: n }, (_, i) => `<i style="height:${6 + ((i * 7 + seed * 5) % 19)}px"></i>`).join('');
+  const chatUI = { rec: null };
+
+  function simpleChat() {
+    const id = st.chat, p = PEOPLE[id];
+    const listen = (i) => `<button class="lbtn" data-act="listen-${i}">${I.speaker}<span>Listen</span></button>`;
+    const msgs = thread(id).map((m, i) => {
+      const body = m.voice
+        ? `<div class="voice"><button class="vplay" data-act="play-${i}" aria-label="Play voice message, ${m.len} long">${play}</button><span class="wave" aria-hidden="true">${wave(i)}</span><span class="vlen">${m.len}</span></div><div class="vtext">${esc(m.text || 'Voice message')}</div>`
+        : esc(m.text);
+      return `<div class="bub ${m.from}">${body}<time>${m.time}</time>${m.from === 'them' ? listen(i) : ''}</div>`;
+    }).join('');
+    const bottom = chatUI.rec ? recPanel() : `<form class="ch-bar" id="chform">
+        <input class="ch-input" id="chin" placeholder="Type or tap Speak" aria-label="Message to ${p.name}" autocomplete="off">
+        <button class="ch-speak" type="button" data-act="rec-start">${I.mic}Speak</button>
+      </form>`;
+    return `<div class="ch-head">
+        <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
+        ${avatar(id, 'circle')}<div class="ch-name">${p.name}</div>
+        <button class="ch-btn" data-act="call-${id}" aria-label="Call ${p.name}">${I.call}Call</button>
+        <button class="ch-btn" data-act="video-${id}" aria-label="Video call ${p.name}">${I.video}Video</button>
+      </div>
+      <div class="ch-list" id="chlist" aria-live="polite">${msgs}</div>${bottom}`;
+  }
+  function recPanel() {
+    const r = chatUI.rec, words = r.words.join(' ');
+    return `<div class="recpanel" id="recpanel">
+        <div class="rec-words ${words ? '' : 'empty'}" aria-live="polite">${words ? esc(words) : 'Start talking…'}</div>
+        <div class="rec-bar"><span class="rec-dot" aria-hidden="true"></span>Recording<span class="rec-time" id="rec-time">${recLen()}</span></div>
+        <div class="rec-btns ${r.nudge ? 'nudge' : ''}">
+          <button class="chbtn green" data-act="rec-send">Send</button>
+          <button class="chbtn line" data-act="rec-more">Keep recording</button>
+          <button class="chbtn text" data-act="rec-del">Delete</button>
+        </div>
+      </div>`;
+  }
+  function recLen() {
+    const s = chatUI.rec ? Math.floor((Date.now() - chatUI.rec.start) / 1000) : 0;
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+  function updateRec() { const el = $('recpanel'); if (el) el.outerHTML = recPanel(); if (chatUI.rec) chatUI.rec.nudge = false; }
+  function runWords() {
+    clearInterval(T.rw); clearTimeout(T.sil);
+    T.rw = setInterval(() => {
+      const r = chatUI.rec; if (!r) return clearInterval(T.rw);
+      if (!r.queue.length) {
+        clearInterval(T.rw);
+        // Never send on silence: after 5 quiet seconds, the buttons pulse once as a reminder.
+        T.sil = setTimeout(() => { if (chatUI.rec) { chatUI.rec.nudge = true; updateRec(); } }, 5000);
+        return;
+      }
+      r.words.push(r.queue.shift()); updateRec();
+    }, 450);
+  }
+  function stopRec() { clearInterval(T.rw); clearInterval(T.rc); clearTimeout(T.sil); }
+  function startRec() {
+    stopRec();
+    chatUI.rec = { words: [], start: Date.now(), queue: ['I', 'will', 'call', 'you', 'at', '5.'], more: 0, nudge: false };
+    renderChat();
+    T.rc = setInterval(() => { const t = $('rec-time'); if (t) t.textContent = recLen(); }, 1000);
+    runWords();
+  }
+
+  function stdChat() {
+    const id = st.chat, p = PEOPLE[id];
+    const msgs = thread(id).map((m, i) => m.voice
+      ? `<div class="sb ${m.from}"><div class="voice"><span class="vplay" aria-hidden="true">${play}</span><span class="wave" aria-hidden="true">${wave(i, 30)}</span></div><span class="vlen" style="font-size:12px">${m.len}</span><time>${m.time}</time></div>`
+      : `<div class="sb ${m.from}">${esc(m.text)}<time>${m.time}</time></div>`).join('');
+    return `<div class="sc-head">
+        <button class="ch-back" data-act="chat-back" aria-label="Back">${I.back}</button>
+        ${avatar(id, 'circle')}
+        <div style="flex:1;min-width:0"><div class="sc-n">${p.name}</div><div class="sc-s">tap for contact info</div></div>
+        <span class="sc-ic" aria-hidden="true" style="margin-right:14px">${I.cam}</span><span class="sc-ic" aria-hidden="true">${I.phone}</span>
+      </div>
+      <div class="sc-list" id="chlist">${msgs}</div>
+      <div class="sc-bar" aria-hidden="true">${I.plus}<span class="sc-in">${sticker}</span>${I.camera}<span class="sc-mic">${I.mic}</span></div>`;
+  }
+  function renderChat() {
+    if (!st.chat) { $chat.hidden = true; $chat.innerHTML = ''; return; }
+    $chat.hidden = false;
+    $chat.innerHTML = eff() ? simpleChat() : stdChat();
+    const l = $('chlist'); if (l) l.scrollTop = l.scrollHeight;
+  }
+  function closeChat() { stopRec(); chatUI.rec = null; st.chat = null; }
+
   /* ---------- Render ---------- */
   function render() {
     const simple = eff();
@@ -1102,6 +1312,9 @@ button { font-family: var(--font); color: inherit; }
       $tab.innerHTML = tabbar();
       $sheet.hidden = !st.sheet; $peek.hidden = !st.sheet;
       $sheet.innerHTML = st.sheet ? sheetHtml() : '';
+      if (!eff() && chatUI.rec) { stopRec(); chatUI.rec = null; }
+      renderChat();
+      if (st.chat) $tab.innerHTML = '';
       $modal.innerHTML = modalHtml();
     }
     meta();
@@ -1109,6 +1322,7 @@ button { font-family: var(--font); color: inherit; }
 
   function currentKey() {
     if (st.call) return eff() ? (st.phase === 'ringing' ? 'F' : 'G') : null;
+    if (st.chat) return eff() ? 'H' : null;
     if (st.sheet) {
       const top = st.sheet[st.sheet.length - 1];
       if (top === 'sv' && !st.before) return 'B';
@@ -1121,10 +1335,11 @@ button { font-family: var(--font); color: inherit; }
   const TABNAME = { chats: 'Chats', calls: 'Calls', updates: 'Updates', communities: 'Communities', you: 'Chats' };
   function label() {
     const k = currentKey();
-    const L = { A: 'Screen A · Settings', B: `Screen B · ${N()} page`, C: `Screen C · Settings in ${N()}`, D: `Screen D · Calls in ${N()}`, F: `Screen F · Ringing in ${N()}`, G: `Screen G · In call in ${N()}` };
+    const L = { A: 'Screen A · Settings', B: `Screen B · ${N()} page`, C: `Screen C · Settings in ${N()}`, D: `Screen D · Calls in ${N()}`, F: `Screen F · Ringing in ${N()}`, G: `Screen G · In call in ${N()}`, H: `Screen H · Chat in ${N()}` };
     if (k) return L[k];
     const pre = st.before ? 'Before' : eff() ? N() : 'Standard';
     if (st.call) return `${pre} · ${st.phase === 'ringing' ? 'ringing' : 'in call'}`;
+    if (st.chat) return `${pre} · chat`;
     if (st.sheet) return `${pre} · ${st.sheet[st.sheet.length - 1] === 'full' ? 'More settings' : 'Settings'}`;
     return `${pre} · ${TABNAME[st.tab]}`;
   }
@@ -1140,12 +1355,13 @@ button { font-family: var(--font); color: inherit; }
   function resetSearch() { clearTimeout(micTimer); Object.assign(ui, { searching: false, query: '', listening: false, heard: null }); }
 
   function jump(to) {
-    clearCall(); resetSearch();
+    clearCall(); resetSearch(); closeChat();
     st.before = false; st.dnd = null; st.shareConfirm = false; $toast.classList.add('hide');
     if (to === 'A') { st.simple = false; st.call = null; st.sheet = ['root']; st.tab = 'you'; }
     if (to === 'B') { st.call = null; st.sheet = ['root', 'sv']; st.tab = 'you'; }
     if (to === 'C') { st.simple = true; st.call = null; st.sheet = ['root']; st.tab = 'you'; }
     if (to === 'D') { st.simple = true; st.call = null; st.sheet = null; st.tab = 'calls'; }
+    if (to === 'H') { st.simple = true; st.call = null; st.sheet = null; st.tab = 'chats'; st.chat = 'mary'; }
     if (to === 'F' || to === 'G') {
       st.simple = true; st.sheet = null; st.tab = 'calls';
       startCall((st.call && st.call.id) || 'mary', 'video');
@@ -1220,7 +1436,40 @@ button { font-family: var(--font); color: inherit; }
     }
     if (a === 'dnd-call') { const d = st.dnd; st.dnd = null; return startCall(d.id, d.mode); }
     if (a === 'dnd-cancel') { st.dnd = null; return render(); }
-    if (a === 'dnd-msg') { const n = PEOPLE[st.dnd.id].name; st.dnd = null; st.tab = 'chats'; resetSearch(); render(); return toast(`Write your message to ${n} in Chats.`, false); }
+    if (a === 'dnd-msg') { const id = st.dnd.id; st.dnd = null; resetSearch(); st.sheet = null; st.chat = id; return render(); }
+
+    // Chat (Screen H)
+    if (a.startsWith('openchat-')) { resetSearch(); st.chat = a.slice(9); return render(); }
+    if (a === 'chat-back') { closeChat(); return render(); }
+    if (a.startsWith('listen-')) {
+      const m = thread(st.chat)[+a.slice(7)]; if (!m || el.classList.contains('on')) return;
+      el.classList.add('on'); el.querySelector('span').textContent = 'Reading out loud...';
+      say(m.text);
+      setTimeout(() => { el.classList.remove('on'); const sp = el.querySelector('span'); if (sp) sp.textContent = 'Listen'; }, 3000);
+      return;
+    }
+    if (a.startsWith('play-')) {
+      const m = thread(st.chat)[+a.slice(5)]; if (!m || el.dataset.playing) return;
+      el.dataset.playing = '1'; el.innerHTML = pause; el.setAttribute('aria-label', 'Playing');
+      say(m.text);
+      setTimeout(() => { delete el.dataset.playing; el.innerHTML = play; el.setAttribute('aria-label', `Play voice message, ${m.len} long`); }, 3000);
+      return;
+    }
+    if (a === 'rec-start') return startRec();
+    if (a === 'rec-more') {
+      const r = chatUI.rec; if (!r) return;
+      const more = [['Love', 'you.'], ['See', 'you', 'soon.'], ['Take', 'care.']];
+      r.queue = r.queue.concat(more[r.more % more.length]); r.more++; r.nudge = false;
+      updateRec(); runWords(); return;
+    }
+    if (a === 'rec-del') { stopRec(); chatUI.rec = null; renderChat(); return toast('Recording deleted.', false); }
+    if (a === 'rec-send') {
+      const r = chatUI.rec; if (!r) return;
+      const len = recLen();
+      stopRec(); chatUI.rec = null;
+      thread(st.chat).push({ from: 'me', voice: true, len, text: r.words.join(' '), time: 'Now' });
+      renderChat(); return toast('Voice message sent.', true);
+    }
 
     // Call screens
     if (a === 'end') {
@@ -1239,21 +1488,20 @@ button { font-family: var(--font); color: inherit; }
       return renderCall();
     }
     // Help flow
-    if (a.startsWith('prob-')) {
-      const k = a.slice(5), P = problems()[k];
-      clearTimeout(T.helpMic); cs.helpListening = false;
-      P.setup();
-      cs.problem = k; cs.sheet = 'choice'; return renderCall();
-    }
+    if (a.startsWith('prob-')) return openProblem(a.slice(5));
     if (a === 'choice-back') { cs.sheet = 'help'; cs.problem = null; return renderCall(); }
+    if (a === 'ok-listen') return say(problems()[cs.problem].okText);
     if (a === 'do-it') {
-      const k = cs.problem, P = problems()[k];
+      const k = cs.problem, v = cs.problemVariant, P = problems()[k];
+      if (k === 'end') { cs.sheet = 'endconfirm'; return renderCall(); }
       cs.sheet = null; cs.problem = null;
-      if (k === 'end') return P.fix();
-      P.fix(); return showDone(P.done);
+      P.fix(v); return showDone(P.done(v));
     }
+    if (a === 'endc-yes') return endCall();
+    if (a === 'endc-no') { cs.sheet = null; cs.problem = null; return renderCall(); }
     if (a === 'show-me') {
-      cs.guide = { problem: cs.problem, step: 0 }; cs.sheet = null; cs.problem = null; cs.banner = null;
+      cs.guide = { problem: cs.problem, variant: cs.problemVariant, step: 0 }; cs.sheet = null; cs.problem = null;
+      if (cs.banner === 'done') cs.banner = null;
       renderCall(); speakStep(); return;
     }
     if (a === 'guide-repeat') { const s = guideStep(); if (s) say(s.t); return; }
@@ -1267,15 +1515,20 @@ button { font-family: var(--font); color: inherit; }
         // Prototype: pretend the person said "Mary can't see me".
         T.helpMic = setTimeout(() => {
           if (cs.sheet !== 'help') return;
-          cs.helpListening = false; problems().cantsee.setup();
-          cs.problem = 'cantsee'; cs.sheet = 'choice'; renderCall();
+          openProblem('cantsee');
           toast(`Heard: “${problems().cantsee.label}”`, false);
         }, 2600);
       }
       return;
     }
     if (a === 'g-help') { cs.sheet = 'help'; return renderCall(); }
-    if (a === 'more') { cs.sheet = 'more'; return renderCall(); }
+    if (a === 'more') { cs.sheet = 'more'; if (hlTarget() === 'more') return guideNext(); return renderCall(); }
+    if (a === 'more-flip' && cs.wrongCam) {
+      const guided = hlTarget() === 'more-flip';
+      cs.wrongCam = false; if (cs.banner === 'wrong') cs.banner = null; cs.sheet = null;
+      if (guided) return guideNext();
+      return showDone(`Done. Your front camera is on. ${callee().name} can see you now.`);
+    }
     if (a === 'csheet-close') { clearTimeout(T.helpMic); cs.helpListening = false; cs.sheet = null; try { speechSynthesis.cancel(); } catch (x) {} return renderCall(); }
     const confirmMsg = { 'more-add': 'Adding a person would start here.', 'more-msg': 'Sending a message would start here.', 'more-flip': 'Flipping the camera would start here.', 'more-fx': 'Effects would start here.' };
     if (confirmMsg[a]) { cs.sheet = null; renderCall(); return toast(confirmMsg[a], false); }
@@ -1300,6 +1553,15 @@ button { font-family: var(--font); color: inherit; }
     st.sharing = false; render(); toast('Sharing stopped.', false);
   });
 
+  $phone.addEventListener('submit', (e) => {
+    if (e.target.id !== 'chform') return;
+    e.preventDefault();
+    const inp = $('chin'), text = inp.value.trim();
+    if (!text) return;
+    thread(st.chat).push({ from: 'me', text, time: 'Now' });
+    renderChat(); const n = $('chin'); if (n) n.focus();
+  });
+
   $phone.addEventListener('input', (e) => {
     if (e.target.id !== 'q') return;
     ui.query = e.target.value;
@@ -1310,14 +1572,14 @@ button { font-family: var(--font); color: inherit; }
   $('v-before').addEventListener('click', () => { st.before = true; resetSearch(); render(); });
   $('v-after').addEventListener('click', () => { st.before = false; render(); });
   $('restart').addEventListener('click', () => {
-    clearCall(); resetSearch(); resetCall();
+    clearCall(); resetSearch(); resetCall(); closeChat();
     Object.assign(st, { before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View', tabs: { updates: false, communities: false }, call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true });
     $toast.classList.add('hide');
     render();
   });
   $('jump').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) jump(b.dataset.go); });
   function fromHash() {
-    const m = /^#screen-([abcdfg])$/.exec(location.hash);
+    const m = /^#screen-([abcdfgh])$/.exec(location.hash);
     if (m) { jump(m[1].toUpperCase()); return true; }
     return false;
   }
