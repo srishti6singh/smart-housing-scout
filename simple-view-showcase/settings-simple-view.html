@@ -176,6 +176,8 @@ button { font-family: var(--font); color: inherit; }
 .nav.big h1 { font-size: calc(24px * var(--ts)); font-weight: 700; }
 .xbtn { margin-left: 16px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2E2F2F; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .xbtn svg { width: 14px; height: 14px; }
+.v2 .xbtn { width: 44px; height: 44px; margin-left: 9px; }
+.v2 .xbtn svg { width: 16px; height: 16px; }
 .nav.big .xbtn { width: 44px; height: 44px; }
 .nav.big .xbtn svg { width: 18px; height: 18px; }
 .backbtn { margin-left: 8px; width: 44px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
@@ -184,6 +186,7 @@ button { font-family: var(--font); color: inherit; }
 .body::-webkit-scrollbar { display: none; }
 .search { height: 36px; border-radius: 10px; background: #2A2B2B; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--ink-2); font-size: calc(17px * var(--ts)); margin-bottom: 16px; }
 .search svg { width: 18px; height: 18px; flex: none; }
+.v2 .search { color: #A1A1A6; }
 .group { background: var(--row); border-radius: 12px; overflow: hidden; margin-bottom: 35px; }
 .group.tight { margin-bottom: 16px; }
 .row { width: 100%; min-height: 45px; display: flex; align-items: center; border: 0; background: transparent; padding: 0 16px 0 0; text-align: left; cursor: pointer; position: relative; font-size: calc(17px * var(--ts)); color: var(--ink); }
@@ -439,17 +442,27 @@ button.mini-wrap:active { background: var(--row-press); }
 .ts-big .fcard .fbtns { grid-template-columns: 1fr; }
 
 /* Full-size layout preview */
-#pview { position: absolute; top: 47px; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--black); display: flex; flex-direction: column; }
-.pv-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 12px 8px 16px; background: #1C1C1E; border-bottom: 0.5px solid #2C2C2E; }
-.pv-t { flex: 1; min-width: 0; }
-.pv-t b { display: block; font-size: 20px; }
-.pv-t span { font-size: 15px; color: var(--ink-2); }
+#pview { position: absolute; inset: 0; z-index: 6; }
+.ql-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 0 14px; }
+.ql-card { width: 100%; height: 70%; background: #1C1C1E; border-radius: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); display: flex; flex-direction: column; padding: 14px 16px 16px; gap: 12px; }
+.ql-head { display: flex; align-items: center; gap: 10px; }
+.ql-head h2 { flex: 1; min-width: 0; margin: 0; font-size: calc(21px * var(--ts)); line-height: 1.2; font-weight: 700; color: #fff; }
 .pv-x, .cs-x { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3A3A3C; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
 .pv-x svg, .cs-x svg { width: 16px; height: 16px; }
-.pv-screen { flex: 1; min-height: 0; position: relative; }
-.pv-page { position: absolute; top: 0; left: 0; right: 0; bottom: 83px; overflow-y: auto; scrollbar-width: none; }
-.pv-page::-webkit-scrollbar { display: none; }
-.pv.simple .pv-page { bottom: 96px; }
+.ql-seg { display: grid; grid-template-columns: 1fr 1fr; background: #2C2C2E; border-radius: 12px; padding: 3px; gap: 3px; }
+.ql-seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #E5E5EA; font-family: var(--font); font-size: calc(17px * var(--ts)); font-weight: 600; cursor: pointer; }
+.ql-seg button[aria-pressed="true"] { background: #636366; color: #fff; }
+.ql-pic { flex: 1; min-height: 0; position: relative; border-radius: 16px; background: #0B0B0B; overflow: hidden; cursor: default; }
+.ql-shot { position: absolute; top: 50%; left: 50%; width: 390px; height: 797px; transform-origin: center; border-radius: 40px; border: 6px solid #48484A; overflow: hidden; background: var(--black); pointer-events: none; }
+.ql-shot .pv-page { position: absolute; top: 0; left: 0; right: 0; bottom: 83px; overflow: hidden; }
+.ql-shot.simple .pv-page { bottom: 96px; }
+.ql-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #F2F2F7; color: #111; font-size: 16px; font-weight: 600; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+.ql-btns { display: grid; gap: 10px; }
+.ql-btns button { min-height: 52px; border-radius: 14px; font-family: var(--font); font-size: calc(18px * var(--ts)); font-weight: 600; cursor: pointer; }
+.ql-use { border: 0; background: var(--green); color: #000; }
+.ql-keep { border: 2px solid #636366; background: transparent; color: #fff; }
+.sv2 .switch::before { content: ""; position: absolute; inset: -6px -4px; }
+.sv-sum { font-size: calc(17px * var(--ts)); line-height: 1.35; color: var(--ink); margin: -20px 16px 28px; }
 
 /* Standard Updates and Communities placeholders */
 .ph-l { display: block; height: 12px; border-radius: 6px; background: #2C2C2E; margin: 5px 0; }
@@ -515,6 +528,10 @@ button.mini-wrap:active { background: var(--row-press); }
 .b-icons .bell { background: var(--red); color: #fff; border-radius: 6px; padding: 2px; width: 24px; height: 24px; }
 .dnd-note { flex: none; margin: 10px 12px 0; background: #2C2C2E; color: #E5E5EA; border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: calc(18px * var(--ts)); line-height: 1.35; }
 .dnd-note svg { width: 24px; height: 24px; flex: none; margin-top: 1px; color: #C7C7CC; }
+button.dnd-note { border: 0; width: calc(100% - 24px); text-align: left; font-family: var(--font); cursor: pointer; min-height: 48px; align-items: center; padding: 10px 14px; }
+button.dnd-note span { flex: 1; min-width: 0; }
+button.dnd-note svg { margin-top: 0; }
+button.dnd-note:active { background: #3A3A3C; }
 
 /* Test mode: no facilitator controls; a hidden corner reveals Start over */
 body.test .meta, body.test .where, body.test .nametest, body.test .replay { display: none !important; }
@@ -766,6 +783,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   const $phone = $('phone'), $page = $('page'), $tab = $('tabbar'), $peek = $('peek'), $sheet = $('sheet'),
     $call = $('call'), $modal = $('modal'), $share = $('sharebar'), $toast = $('toast'), $where = $('where');
 
+  // Version 2: one time format everywhere (lowercase, like "3:10 am")
+  const tf = (t) => V2() ? String(t).replace(/\b(AM|PM)\b/, (x) => x.toLowerCase()) : t;
   function toast(text, ok) {
     $toast.innerHTML = (ok ? I.check : '') + `<span>${text}</span>`;
     $toast.classList.remove('hide');
@@ -878,12 +897,26 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       </div>`;
   }
 
-  // Version 2: preview cards (tappable) → description → switch → text size (only when on)
+  // Version 2. Off: preview pictures → what changes → switch → footnote → ask family.
+  // On: switch → one summary line → text size → my favorite people → footnote.
   function svPage2() {
-    const card = (key, mini, cap) => `<button class="mini-wrap" data-act="pv-${key}" aria-label="See the ${cap} layout full size">
+    const card = (key, mini, cap) => `<button class="mini-wrap" data-act="pv-${key}" aria-label="Preview of ${key === 'simple' ? N() : 'Standard view'}">
         ${mini}<span class="mini-cap ${(key === 'simple') === st.simple ? 'sel' : ''}">${cap}</span><span class="mini-tap" aria-hidden="true">Tap to see</span>
       </button>`;
-    const ts = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
+    const sw = `<div class="group">
+          <div class="row" style="padding-left:16px;cursor:default">
+            <label class="lbl" for="sv-switch" style="cursor:pointer">${N()}</label>
+            <button class="switch lg" id="sv-switch" role="switch" aria-checked="${st.simple}" data-act="toggle-sv" aria-label="${N()}"></button>
+          </div>
+        </div>`;
+    const foot = `<p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
+    const nav = `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>`;
+    if (st.simple) {
+      return `${nav}
+      <div class="body sv2">
+        ${sw}
+        <p class="sv-sum">${N()} is on: bigger text, your favorite people as photo cards, and help when you ask.</p>
+        <label class="sec-h" for="ts" style="display:block">Text size</label>
         <div class="group ts">
           <p class="ts-sample">Hello Mumma, how are you?</p>
           <div class="ts-row">
@@ -893,29 +926,27 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           </div>
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
-        </div>` : '';
-    return `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>
-      <div class="body">
+        </div>
+        <div class="group">${row({ icon: I.heart, title: 'My favorite people' })}</div>
+        ${foot}
+        <button class="nametest" data-act="name-test">Name test</button>
+      </div>`;
+    }
+    return `${nav}
+      <div class="body sv2">
         <div class="group tight preview">
           ${card('standard', miniStandard(), 'Standard')}
           ${card('simple', miniSimple(), NS())}
         </div>
-        <p class="sv-desc">Bigger text, your people, help when you ask.</p>
-        <div class="group">
-          <div class="row" style="padding-left:16px;cursor:default">
-            <label class="lbl" for="sv-switch" style="cursor:pointer">${N()}</label>
-            <button class="switch" id="sv-switch" role="switch" aria-checked="${st.simple}" data-act="toggle-sv" aria-label="${N()}"></button>
-          </div>
-        </div>
-        ${ts}
-        <p class="sec-h">What changes</p>
+        <p class="sec-h">What changes in ${N()}</p>
         <div class="group feat">
           ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
           ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
           ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
         </div>
-        <p class="foot">You can turn this off anytime. Nothing is deleted.</p>
-        <button class="link" data-act="ask-family">Ask family to help me set this up</button>
+        ${sw}
+        ${foot}
+        <button class="link" data-act="ask-family">Ask family to help set this up</button>
         <button class="nametest" data-act="name-test">Name test</button>
       </div>`;
   }
@@ -927,24 +958,39 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     Object.assign(ui, { searching: false, listening: false, heard: null });
     try { return fn(); } finally { Object.assign(st, keep); Object.assign(ui, keepUi); }
   }
+  // Quick Look: a picture of the layout in a card over the blurred settings page
   function pviewHtml() {
-    const simple = st.pv.mode === 'simple', name = simple ? N() : 'Standard';
-    const { page, bar } = withLayout(simple, st.pv.tab, () => ({ page: tabHtml(), bar: tabbar() }));
-    return `<div class="pv-head">
-        <div class="pv-t" id="pv-t"><b>${name}</b><span>Preview · tap Chats or Calls at the bottom</span></div>
-        <button class="pv-x" data-act="pv-close" aria-label="Close">${I.x}</button>
-      </div>
-      <div class="pv-screen" role="group" aria-labelledby="pv-t">
-        <div class="pv-page" id="pv-page">${page}</div>${bar}
+    const simple = st.pv.mode === 'simple';
+    const { page, bar } = withLayout(simple, 'calls', () => ({ page: tabHtml(), bar: tabbar() }));
+    const seg = (k, l) => `<button data-act="pv-${k}" aria-pressed="${st.pv.mode === k}">${l}</button>`;
+    return `<div class="ql-scrim" data-act="pv-scrim">
+        <div class="ql-card" role="dialog" aria-modal="true" aria-labelledby="ql-t">
+          <div class="ql-head">
+            <h2 id="ql-t">Preview of ${simple ? N() : 'Standard view'}</h2>
+            <button class="pv-x" data-act="pv-close" aria-label="Close">${I.x}</button>
+          </div>
+          <div class="ql-seg" role="group" aria-label="Which preview">${seg('standard', 'Standard')}${seg('simple', 'Simple')}</div>
+          <div class="ql-pic" data-act="pv-pic" role="img" aria-label="Picture of the ${simple ? N() : 'Standard'} Calls screen">
+            <div class="ql-shot ${simple ? 'simple' : ''}" aria-hidden="true" inert><div class="pv-page">${page}</div>${bar}</div>
+            <div class="ql-note" id="ql-note" role="status" hidden>This is only a preview</div>
+          </div>
+          <div class="ql-btns">
+            <button class="ql-use" data-act="pv-use">Use ${N()}</button>
+            <button class="ql-keep" data-act="pv-close">Keep Standard view</button>
+          </div>
+        </div>
       </div>`;
   }
   function renderPview() {
     const $pv = $('pview');
     if (!st.pv) { $pv.hidden = true; $pv.innerHTML = ''; return; }
     $pv.hidden = false;
-    $pv.classList.toggle('simple', st.pv.mode === 'simple');
     $pv.style.setProperty('--ts', st.pv.mode === 'simple' ? TS[st.ts] : 1);
     $pv.innerHTML = pviewHtml();
+    // Fit the whole phone screen into the picture area
+    const pic = $pv.querySelector('.ql-pic'), shot = $pv.querySelector('.ql-shot');
+    const k = Math.min((pic.clientHeight - 8) / 797, (pic.clientWidth - 8) / 390);
+    shot.style.transform = `translate(-50%, -50%) scale(${k})`;
   }
 
   function sheetHtml() {
@@ -1012,7 +1058,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     ];
     const rows = R.map(([id, kind, ic, t]) => `<button class="srow" data-act="stdcall-${id}" aria-label="Call ${PEOPLE[id].name}">${avatar(id, 'circle')}
         <div class="s-main"><div class="s-name ${kind === 'Missed' ? 'missed' : ''}">${PEOPLE[id].name}</div><div class="s-sub">${ic}${kind}</div></div>
-        <span class="s-time">${t}</span><span class="ibtn" aria-hidden="true">i</span>
+        <span class="s-time">${tf(t)}</span><span class="ibtn" aria-hidden="true">i</span>
       </button>`).join('');
     const sc = (ic, l) => `<div class="shortcut"><span>${ic}</span>${l}</div>`;
     return stdHeader('Calls') + `<div class="shortcuts">${sc(I.phone, 'Call')}${sc(I.cal, 'Schedule')}${sc(I.keypad, 'Keypad')}</div>
@@ -1539,7 +1585,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         : esc(m.text);
       if (V2()) {
         const acts = `<div class="mact">${listen(i)}<button class="lbtn" data-act="fwd-${i}">${I.fwd}<span>Forward</span></button></div>`;
-        return `<div class="bub ${m.from} has-acts">${m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : ''}${body}<time>${m.time}</time>${acts}</div>`;
+        return `<div class="bub ${m.from} has-acts">${m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : ''}${body}<time>${tf(m.time)}</time>${acts}</div>`;
       }
       return `<div class="bub ${m.from}">${body}<time>${m.time}</time>${m.from === 'them' ? listen(i) : ''}</div>`;
     }).join('');
@@ -1555,7 +1601,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       // Same time and Do Not Disturb info as the Calls cards
       const status = p.time ? `<div class="ch-st">${skyIcon(p)}<span>${p.time} · ${p.part}</span></div>` : '';
       const dnd = p.dnd ? `<div class="ch-st dnd">${I.bellOff.replace('<svg', '<svg class="sic bell"')}<span>Do Not Disturb on</span></div>` : '';
-      const note = p.dnd ? `<div class="dnd-note" role="note">${I.bellOff}<span>${p.name} has Do Not Disturb on. Your message will wait until ${pron(p).s} is free.</span></div>` : '';
+      const note = p.dnd ? dndNote(p) : '';
       return `<div class="ch-head2">
           <div class="ch-top">
             <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
@@ -1572,6 +1618,25 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         ${callBtns}
       </div>
       <div class="ch-list" id="chlist" aria-live="polite">${msgs}</div>${bottom}`;
+  }
+  // Version 2: the Do Not Disturb note sits in normal layout under the header (messages start below it).
+  // If space is tight, it folds to one line after 5 seconds; tapping it opens it again.
+  function dndNote(p) {
+    const r = pron(p), S = r.s[0].toUpperCase() + r.s.slice(1);
+    if (chatUI.dnd && chatUI.dnd.id === p.id && chatUI.dnd.min) {
+      return `<button class="dnd-note min" id="dndnote" data-act="dnd-open" aria-expanded="false">${I.bellOff}<span>Do Not Disturb on · ${r.s} will see your message later</span></button>`;
+    }
+    return `<div class="dnd-note" id="dndnote" role="note">${I.bellOff}<span>${p.name} has Do Not Disturb on, so ${r.ps} phone will not ring or buzz. You can still send a message. ${S} will see it when ${r.s} is free.</span></div>`;
+  }
+  function dndTight() {
+    const l = $('chlist');
+    return st.ts >= 3 || (l && l.clientHeight < 440);
+  }
+  function setDndNote() {
+    const el = $('dndnote'); if (!el || !st.chat) return;
+    const l = $('chlist'), atEnd = l && l.scrollHeight - l.scrollTop - l.clientHeight < 4;
+    el.outerHTML = dndNote(PEOPLE[st.chat]);
+    if (l && atEnd) l.scrollTop = l.scrollHeight;
   }
   function recPanel() {
     const r = chatUI.rec, words = r.words.join(' ');
@@ -1615,8 +1680,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   function stdChat() {
     const id = st.chat, p = PEOPLE[id];
     const msgs = thread(id).map((m, i) => m.voice
-      ? `<div class="sb ${m.from}"><div class="voice"><span class="vplay" aria-hidden="true">${play}</span><span class="wave" aria-hidden="true">${wave(i, 30)}</span></div><span class="vlen" style="font-size:12px">${m.len}</span><time>${m.time}</time></div>`
-      : `<div class="sb ${m.from}">${esc(m.text)}<time>${m.time}</time></div>`).join('');
+      ? `<div class="sb ${m.from}"><div class="voice"><span class="vplay" aria-hidden="true">${play}</span><span class="wave" aria-hidden="true">${wave(i, 30)}</span></div><span class="vlen" style="font-size:12px">${m.len}</span><time>${tf(m.time)}</time></div>`
+      : `<div class="sb ${m.from}">${esc(m.text)}<time>${tf(m.time)}</time></div>`).join('');
     return `<div class="sc-head">
         <button class="ch-back" data-act="chat-back" aria-label="Back">${I.back}</button>
         ${avatar(id, 'circle')}
@@ -1627,18 +1692,28 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       <div class="sc-bar" aria-hidden="true">${I.plus}<span class="sc-in">${sticker}</span>${I.camera}<span class="sc-mic">${I.mic}</span></div>`;
   }
   function renderChat() {
-    if (!st.chat) { $chat.hidden = true; $chat.innerHTML = ''; return; }
+    if (!st.chat) { $chat.hidden = true; $chat.innerHTML = ''; chatUI.dnd = null; clearTimeout(T.dnd); return; }
     $chat.hidden = false;
     $chat.innerHTML = eff() ? simpleChat() : stdChat();
     const l = $('chlist'); if (l) l.scrollTop = l.scrollHeight;
+    if ($('dndnote') && (!chatUI.dnd || chatUI.dnd.id !== st.chat)) {
+      chatUI.dnd = { id: st.chat, min: false, user: false };
+      clearTimeout(T.dnd);
+      T.dnd = setTimeout(() => {
+        const d = chatUI.dnd;
+        if (!d || d.id !== st.chat || d.user || !dndTight()) return;
+        d.min = true; setDndNote();
+      }, 5000);
+    }
   }
-  function closeChat() { stopRec(); chatUI.rec = null; st.chat = null; }
+  function closeChat() { stopRec(); chatUI.rec = null; st.chat = null; chatUI.dnd = null; clearTimeout(T.dnd); }
 
   /* ---------- Render ---------- */
   function applyTs() {
     const on = V2() && eff();
     $phone.style.setProperty('--ts', on ? TS[st.ts] : 1);
     $phone.classList.toggle('ts-big', on && st.ts >= 3);
+    $phone.classList.toggle('v2', V2());
   }
   function render() {
     const simple = eff();
@@ -1694,7 +1769,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const k = currentKey();
     const L = { A: 'Screen A · Settings', B: `Screen B · ${N()} page`, C: `Screen C · Settings in ${N()}`, D: `Screen D · Calls in ${N()}`, F: `Screen F · Ringing in ${N()}`, G: `Screen G · In call in ${N()}`, H: `Screen H · Chat in ${N()}` };
     const vp = `Version ${st.ver} · `;
-    if (st.pv) return `${vp}Screen B · full-size preview: ${st.pv.mode === 'simple' ? N() : 'Standard'} ${TABNAME[st.pv.tab]}`;
+    if (st.pv) return `${vp}Screen B · Quick Look preview: ${st.pv.mode === 'simple' ? N() : 'Standard view'}`;
     if (k) return vp + L[k] + (st.callMin ? ' · call in small window' : '');
     const pre = vp + (st.before ? 'Before' : eff() ? N() : 'Standard');
     if (st.call && !st.callMin) return `${pre} · ${st.phase === 'ringing' ? 'ringing' : 'in call'}`;
@@ -1740,13 +1815,23 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'noop') return;
     if (a === 'sheet-scrim') { if (e.target === el) { cs.sheet = null; renderCall(); } return; }
 
-    // Version 2: full-size layout preview (only its ✕ and the Chats/Calls tabs work)
+    // Version 2: Quick Look preview (a picture; only its ✕, switch and two buttons work)
     if (el.closest('#pview')) {
-      if (a === 'pv-close') { const k = st.pv.mode; st.pv = null; render(); const b = $sheet.querySelector(`[data-act="pv-${k}"]`); if (b) b.focus(); return; }
-      if (a === 'tab-chats' || a === 'tab-calls') { st.pv.tab = a.slice(4); renderPview(); meta(); return; }
+      const back = () => { const k = st.pv.mode; st.pv = null; render(); const b = $sheet.querySelector(`[data-act="pv-${k}"]`) || $('sv-switch'); if (b) b.focus(); };
+      if (a === 'pv-close' || (a === 'pv-scrim' && e.target === el)) return back();
+      if (a === 'pv-standard' || a === 'pv-simple') { st.pv.mode = a.slice(3); renderPview(); meta(); const b = $('pview').querySelector(`[data-act="${a}"]`); if (b) b.focus(); return; }
+      if (a === 'pv-use') {
+        st.pv = null; st.simple = true; render();
+        const sw = $('sv-switch'); if (sw) sw.focus();
+        return toast(`${N()} is on. You can switch back here anytime.`, true);
+      }
+      if (a === 'pv-pic') {
+        const n = $('ql-note'); if (!n) return;
+        n.hidden = false; clearTimeout(T.qln); T.qln = setTimeout(() => { const m = $('ql-note'); if (m) m.hidden = true; }, 2000);
+      }
       return;
     }
-    if (a === 'pv-standard' || a === 'pv-simple') { st.pv = { mode: a.slice(3), tab: 'chats' }; render(); const x = document.querySelector('.pv-x'); if (x) x.focus(); return; }
+    if (a === 'pv-standard' || a === 'pv-simple') { st.pv = { mode: a.slice(3) }; render(); const x = document.querySelector('.pv-x'); if (x) x.focus(); return; }
 
     // Version 2: forward a message
     if (a.startsWith('fwd-') && /^fwd-\d+$/.test(a)) { st.fwd = +a.slice(4); $modal.innerHTML = modalHtml(); const x = $modal.querySelector('.cs-x'); if (x) x.focus({ preventScroll: true }); return; }
@@ -1839,6 +1924,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'dnd-msg') { const id = st.dnd.id; st.dnd = null; resetSearch(); st.sheet = null; st.chat = id; return render(); }
 
     // Chat (Screen H)
+    if (a === 'dnd-open') { if (chatUI.dnd) { chatUI.dnd.min = false; chatUI.dnd.user = true; } setDndNote(); const n = $('dndnote'); if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } return; }
     if (a.startsWith('openchat-')) { resetSearch(); st.chat = a.slice(9); return render(); }
     if (a === 'chat-back') { closeChat(); return render(); }
     if (a.startsWith('listen-')) {
@@ -1969,6 +2055,9 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   };
   $call.addEventListener('pointerup', endDrag);
   $call.addEventListener('pointercancel', endDrag);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && st.pv) { const x = document.querySelector('#pview .pv-x'); if (x) x.click(); }
+  });
   $call.addEventListener('keydown', (e) => {
     if (st.callMin && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); st.callMin = false; render(); }
   });
