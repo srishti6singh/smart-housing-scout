@@ -322,6 +322,35 @@ button { font-family: var(--font); color: inherit; }
 .closebtn { height: 56px; border-radius: 14px; border: 0; background: #48484A; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
 .closebtn svg { width: 20px; height: 20px; }
 
+/* Help flow */
+.mic.wide { width: 100%; justify-content: center; flex: none; }
+.csheet { max-height: calc(100% - 50px); overflow-y: auto; scrollbar-width: none; }
+.csheet > * { flex: none; }
+.crow { padding-block: 8px; line-height: 1.25; }
+.hswitch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; background: #2C2C2E; border-radius: 14px; padding: 0 16px; font-size: 19px; font-weight: 600; }
+.chbtn { height: 60px; border-radius: 14px; font-size: 20px; font-weight: 700; cursor: pointer; border: 0; width: 100%; }
+.chbtn.green { background: var(--go); color: #fff; }
+.chbtn.line { background: transparent; color: #fff; border: 2px solid #8E8E93; }
+.chbtn.text { background: transparent; color: var(--green); height: 52px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.three .tbtn { font-size: 16px; padding: 0 4px; }
+.msg.guide { border: 2px solid #FFD60A; }
+.msg.guide b { color: #FFD60A; }
+.hl { box-shadow: 0 0 0 4px #FFD60A, 0 0 0 8px rgba(0,0,0,.55) !important; position: relative; z-index: 2; }
+.gb.hl { animation: hlpulse 1.2s ease-in-out infinite; }
+@keyframes hlpulse { 50% { box-shadow: 0 0 0 6px #FFD60A, 0 0 0 10px rgba(0,0,0,.55); } }
+
+/* Try Simple View banner (standard Chats) */
+.promo { margin: 0 16px 14px; background: #1C1C1E; border-radius: 16px; display: flex; align-items: flex-start; }
+.promo-main { flex: 1; min-width: 0; display: flex; gap: 14px; align-items: center; padding: 14px 0 14px 18px; border: 0; background: transparent; color: #fff; text-align: left; cursor: pointer; border-radius: 16px; }
+.promo-ic { width: 40px; height: 40px; display: grid; place-items: center; color: var(--green); flex: none; }
+.promo-ic .aa { font-size: 28px; }
+.promo-ic .aa small { font-size: 20px; }
+.promo-t { font-size: 18px; font-weight: 700; }
+.promo-s { font-size: 15px; color: #C7C7CC; margin-top: 2px; line-height: 20px; }
+.promo-x { width: 44px; height: 44px; border: 0; background: transparent; color: #8E8E93; display: grid; place-items: center; margin: 6px 4px 0 0; cursor: pointer; flex: none; }
+.promo-x svg { width: 15px; height: 15px; }
+
 /* Screen sharing bar */
 .sharebar { position: absolute; top: 47px; left: 0; right: 0; height: 60px; z-index: 8; background: var(--red); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 16px; font-size: 18px; font-weight: 700; }
 .sharebar .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pulse 1.2s ease-in-out infinite; flex: none; }
@@ -530,7 +559,8 @@ button { font-family: var(--font); color: inherit; }
   const st = {
     before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View',
     tabs: { updates: false, communities: false },
-    call: null, phase: null, sharing: false, shareConfirm: false, dnd: null
+    call: null, phase: null, sharing: false, shareConfirm: false, dnd: null,
+    promoSeen: false, readSteps: true
   };
   const ui = { searching: false, query: '', listening: false, heard: null };
   const cs = {};
@@ -703,8 +733,15 @@ button { font-family: var(--font); color: inherit; }
     const rows = FAV.map((p) => `<div class="srow">${avatar(p.id, 'circle')}
         <div class="s-main"><div class="s-top"><span class="s-name">${p.name}</span><span class="s-time">${p.when}</span></div><div class="s-msg">${esc(p.last)}</div></div>
       </div>`).join('');
+    const promo = st.promoSeen || st.before ? '' : `<div class="promo">
+        <button class="promo-main" data-act="promo-open">
+          <span class="promo-ic">${aa}</span>
+          <span><span class="promo-t" style="display:block">Try ${N()}</span><span class="promo-s" style="display:block">Bigger text, your people, help when you ask.</span></span>
+        </button>
+        <button class="promo-x" data-act="promo-x" aria-label="Dismiss">${I.x}</button>
+      </div>`;
     return stdHeader('Chats', `<span class="cbtn" aria-hidden="true">${I.camera}</span>`) +
-      `<div class="std-search">${I.mag}Search</div>
+      `<div class="std-search">${I.mag}Search</div>${promo}
       <div class="chips"><span class="chip on">All</span><span class="chip">Unread</span><span class="chip">Favorites</span></div>${rows}`;
   }
   function stdCalls() {
@@ -801,9 +838,66 @@ button { font-family: var(--font); color: inherit; }
   }
 
   /* ---------- Calls ---------- */
-  function resetCall() { Object.assign(cs, { msgHidden: false, start: 0, muted: false, camOff: false, wrongCam: false, banner: null, sheet: null }); }
+  function resetCall() { Object.assign(cs, { msgHidden: false, start: 0, muted: false, camOff: false, wrongCam: false, banner: null, doneText: '', sheet: null, problem: null, guide: null, helpListening: false }); }
   resetCall();
-  function clearCall() { clearTimeout(T.connect); clearTimeout(T.wrong); clearTimeout(T.done); clearInterval(T.tick); }
+  function clearCall() { clearTimeout(T.connect); clearTimeout(T.wrong); clearTimeout(T.done); clearInterval(T.tick); clearTimeout(T.guide); clearTimeout(T.helpMic); }
+
+  /* Help problems: each can be fixed in one step or walked through */
+  const speakerX = F('<path d="M3 9.5h4l5-4v13l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
+  function problems() {
+    const p = callee(), n = p.name, pr = p.she === 'they' ? 'they' : p.she;
+    return {
+      cantsee: {
+        label: `${n} can't see me`, icon: I.camoff,
+        done: `Done. Your camera is on. ${n} can see you now.`,
+        setup: () => { cs.camOff = true; cs.wrongCam = false; },
+        fix: () => { cs.camOff = false; cs.wrongCam = false; },
+        steps: [
+          { t: "Tap the button at the bottom that says Camera. I've drawn a box around it.", target: 'g-cam' },
+          { t: `Look at the small picture at the top right. If you see your face, ${n} can see you too.`, target: 'g-self' }
+        ]
+      },
+      canthear: {
+        label: `I can't hear ${n}`, icon: speakerX,
+        done: `Done. The sound is turned up. You should hear ${n} now.`,
+        setup: () => {}, fix: () => {},
+        steps: [
+          { t: 'Press the top button on the side of your phone a few times. That makes the sound louder.' },
+          { t: `Ask ${n} to say something. If you still can't hear, tap Help again.` }
+        ]
+      },
+      cantbeheard: {
+        label: `${n} can't hear me`, icon: I.micoff,
+        done: `Done. Your microphone is on. ${n} can hear you now.`,
+        setup: () => { cs.muted = true; },
+        fix: () => { cs.muted = false; },
+        steps: [
+          { t: "Tap the button at the bottom that says Unmute. I've drawn a box around it.", target: 'g-mute' },
+          { t: `Say hello to ${n} to check ${pr} can hear you.` }
+        ]
+      },
+      end: {
+        label: 'How do I end the call?', icon: I.endc,
+        done: '', setup: () => {}, fix: () => endCall(),
+        steps: [{ t: "Tap the red button at the bottom right that says End call. I've drawn a box around it.", target: 'end' }]
+      }
+    };
+  }
+  const guideStep = () => cs.guide && !cs.guide.done ? problems()[cs.guide.problem].steps[cs.guide.step] : null;
+  const hlTarget = () => { const s = guideStep(); return s ? s.target : null; };
+  function speakStep() { const s = guideStep(); if (s && st.readSteps) say(s.t); }
+  function guideNext() {
+    const P = problems()[cs.guide.problem];
+    if (cs.guide.step < P.steps.length - 1) { cs.guide.step++; renderCall(); speakStep(); return; }
+    cs.guide = { done: true }; renderCall();
+    if (st.readSteps) say('Well done.');
+    clearTimeout(T.guide); T.guide = setTimeout(() => { if (cs.guide && cs.guide.done) { cs.guide = null; renderCall(); } }, 2500);
+  }
+  function showDone(text) {
+    cs.banner = 'done'; cs.doneText = text; renderCall();
+    if (st.readSteps) say(text);
+    clearTimeout(T.done); T.done = setTimeout(() => { if (cs.banner === 'done') { cs.banner = null; renderCall(); } }, 3500);
+  }
   const callee = () => PEOPLE[st.call ? st.call.id : 'mary'];
   function fmt() {
     const s = cs.start ? Math.floor((Date.now() - cs.start) / 1000) : 0;
@@ -823,9 +917,12 @@ button { font-family: var(--font); color: inherit; }
     T.tick = setInterval(() => { const el = $('timer'); if (el) el.textContent = fmt(); }, 1000);
     T.wrong = setTimeout(triggerWrong, 15000);
   }
-  function triggerWrong() {
-    clearTimeout(T.wrong); clearTimeout(T.done);
+  function triggerWrong(force) {
+    clearTimeout(T.wrong);
     if (!st.call || st.phase !== 'incall') return;
+    // Don't interrupt help that is on screen; try again a little later.
+    if (!force && (cs.sheet || cs.guide || st.shareConfirm)) { T.wrong = setTimeout(triggerWrong, 5000); return; }
+    clearTimeout(T.done);
     Object.assign(cs, { wrongCam: true, camOff: false, banner: 'wrong' });
     renderCall();
   }
@@ -885,7 +982,22 @@ button { font-family: var(--font); color: inherit; }
         ${listenClose('wrong-listen', 'wrong-close')}
         <small>Or say “Okay” or “No”.</small>
       </div>`;
-    else if (cs.banner === 'done') banner = `<div class="msg ok" role="status">${I.check}Done. ${p.name} can see you now.</div>`;
+    else if (cs.banner === 'done') banner = `<div class="msg ok" role="status">${I.check}${cs.doneText || `Done. ${p.name} can see you now.`}</div>`;
+    let guide = '';
+    if (cs.guide && cs.guide.done) guide = `<div class="msg ok" role="status">${I.check}Well done.</div>`;
+    else if (cs.guide) {
+      const P = problems()[cs.guide.problem], s = P.steps[cs.guide.step], last = cs.guide.step === P.steps.length - 1;
+      guide = `<div class="msg guide" role="status">
+          <p><b>Step ${cs.guide.step + 1} of ${P.steps.length}:</b> ${s.t}</p>
+          <div class="three">
+            <button class="tbtn" data-act="guide-repeat">${I.speaker}Repeat</button>
+            <button class="tbtn" data-act="guide-next">${last ? 'Finish' : 'Next step'}</button>
+            <button class="tbtn" data-act="guide-stop">Stop helping</button>
+          </div>
+        </div>`;
+    }
+    const hl = hlTarget();
+    const hc = (t) => (hl === t ? ' hl' : '');
     const self = cs.camOff ? '<div class="vid v-off">Camera off</div>'
       : cs.wrongCam ? '<div class="vid v-ceil" role="img" aria-label="Your camera shows the ceiling"></div>'
       : `<div class="vid v-self" role="img" aria-label="Your face">${I.person}</div>`;
@@ -895,14 +1007,14 @@ button { font-family: var(--font); color: inherit; }
           <div><div class="g-n">${p.name}</div><div class="g-t" id="timer" aria-label="Call time">${fmt()}</div></div>
           <button class="morep" data-act="more">${I.dots}More</button>
         </div>
-        ${banner}
-        <div class="g-self">${self}</div>
+        ${guide}${banner}
+        <div class="g-self${hc('g-self')}" ${hl === 'g-self' ? 'data-act="g-self" role="button" tabindex="0" aria-label="Your picture"' : ''}>${self}</div>
       </div>
       <div class="g-bottom">
-        <button class="gb" data-act="g-mute" aria-pressed="${cs.muted}">${cs.muted ? I.micoff : I.mic}${cs.muted ? 'Unmute' : 'Mute'}</button>
-        <button class="gb" data-act="g-cam" aria-pressed="${cs.camOff}">${cs.camOff ? I.camoff : I.cam}Camera</button>
+        <button class="gb${hc('g-mute')}" data-act="g-mute" aria-pressed="${cs.muted}">${cs.muted ? I.micoff : I.mic}${cs.muted ? 'Unmute' : 'Mute'}</button>
+        <button class="gb${hc('g-cam')}" data-act="g-cam" aria-pressed="${cs.camOff}">${cs.camOff ? I.camoff : I.cam}Camera</button>
         <button class="gb" data-act="g-help">${I.helpb}Help</button>
-        <button class="gb end" data-act="end">${I.endc}End call</button>
+        <button class="gb end${hc('end')}" data-act="end">${I.endc}End call</button>
       </div>
       <button class="replay" data-act="replay">Replay prompt</button>`;
   }
@@ -935,13 +1047,28 @@ button { font-family: var(--font); color: inherit; }
         </div></div>`;
     }
     if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'help') {
-      const n = callee().name;
+      const p = callee(), P = problems();
+      const r = (k) => `<button class="crow" data-act="prob-${k}">${P[k].icon}${P[k].label}</button>`;
       return `<div class="dscrim bottom" data-act="sheet-scrim"><div class="csheet" role="dialog" aria-modal="true" aria-labelledby="help-t">
           <div class="grab" aria-hidden="true"></div><h2 id="help-t">How can I help?</h2>
-          <p>To hang up, tap the red End call button. To stop showing your face, tap Camera.</p>
-          <button class="crow" data-act="help-listen">${I.speaker}Read this out loud</button>
-          <button class="crow" data-act="share-ask">${I.screen}Show my screen to ${n} so ${callee().she === 'they' ? 'they can' : callee().she + ' can'} guide me</button>
+          <p>Tap one, or tap the microphone and say what is wrong.</p>
+          ${r('cantsee')}${r('canthear')}${r('cantbeheard')}
+          <button class="crow" data-act="share-ask">${I.screen}Show my screen to ${p.name} so ${p.she === 'they' ? 'they' : p.she} can guide me</button>
+          ${r('end')}
+          <button class="mic wide" data-act="help-mic" aria-pressed="${cs.helpListening}">${I.mic}${cs.helpListening ? 'Stop' : 'Speak'}</button>
+          ${cs.helpListening ? '<div class="listen" role="status" style="margin-top:0"><span class="pulse" aria-hidden="true"></span>Listening...</div>' : ''}
+          <div class="hswitch"><label for="read-sw">Read the steps out loud</label><button class="switch" id="read-sw" role="switch" aria-checked="${st.readSteps}" data-act="read-toggle"></button></div>
           <button class="closebtn" data-act="csheet-close">Close</button>
+        </div></div>`;
+    }
+    if (st.call && st.phase === 'incall' && eff() && cs.sheet === 'choice') {
+      const P = problems()[cs.problem];
+      return `<div class="dscrim bottom" data-act="sheet-scrim"><div class="csheet" role="dialog" aria-modal="true" aria-labelledby="ch-t">
+          <div class="grab" aria-hidden="true"></div><h2 id="ch-t">${P.label}</h2>
+          <p>I can fix this for you, or show you how to do it yourself.</p>
+          <button class="chbtn green" data-act="do-it">Do it for me</button>
+          <button class="chbtn line" data-act="show-me">Show me how</button>
+          <button class="chbtn text" data-act="choice-back">Back</button>
         </div></div>`;
     }
     if (st.dnd && !st.call) {
@@ -1096,26 +1223,70 @@ button { font-family: var(--font); color: inherit; }
     if (a === 'dnd-msg') { const n = PEOPLE[st.dnd.id].name; st.dnd = null; st.tab = 'chats'; resetSearch(); render(); return toast(`Write your message to ${n} in Chats.`, false); }
 
     // Call screens
-    if (a === 'end') return endCall();
+    if (a === 'end') {
+      const guided = hlTarget() === 'end';
+      endCall();
+      if (guided) toast('Well done. The call has ended.', true);
+      return;
+    }
     if (a === 'f-connect') return connect();
     if (a === 'msg-listen') return say('Move back a little so your whole face shows.');
     if (a === 'msg-close') { cs.msgHidden = true; return renderCall(); }
-    if (a === 'g-mute') { cs.muted = !cs.muted; return renderCall(); }
-    if (a === 'g-cam') { cs.camOff = !cs.camOff; return renderCall(); }
-    if (a === 'g-help') { cs.sheet = 'help'; return renderCall(); }
-    if (a === 'more') { cs.sheet = 'more'; return renderCall(); }
-    if (a === 'csheet-close') { cs.sheet = null; try { speechSynthesis.cancel(); } catch (x) {} return renderCall(); }
-    if (a === 'help-listen') return say('To hang up, tap the red End call button. To stop showing your face, tap Camera.');
-    const confirmMsg = { 'more-add': 'Adding a person would start here.', 'more-msg': 'Sending a message would start here.', 'more-flip': 'Flipping the camera would start here.', 'more-fx': 'Effects would start here.' };
-    if (confirmMsg[a]) { cs.sheet = null; renderCall(); return toast(confirmMsg[a], false); }
-    if (a === 'wrong-flip') {
-      Object.assign(cs, { wrongCam: false, banner: 'done' }); renderCall();
-      clearTimeout(T.done); T.done = setTimeout(() => { if (cs.banner === 'done') { cs.banner = null; renderCall(); } }, 3000);
+    if (a === 'g-mute' || a === 'g-cam' || a === 'g-self') {
+      if (a === 'g-mute') cs.muted = !cs.muted;
+      if (a === 'g-cam') { cs.camOff = !cs.camOff; if (!cs.camOff) cs.wrongCam = false; }
+      if (hlTarget() === a) return guideNext();
+      return renderCall();
+    }
+    // Help flow
+    if (a.startsWith('prob-')) {
+      const k = a.slice(5), P = problems()[k];
+      clearTimeout(T.helpMic); cs.helpListening = false;
+      P.setup();
+      cs.problem = k; cs.sheet = 'choice'; return renderCall();
+    }
+    if (a === 'choice-back') { cs.sheet = 'help'; cs.problem = null; return renderCall(); }
+    if (a === 'do-it') {
+      const k = cs.problem, P = problems()[k];
+      cs.sheet = null; cs.problem = null;
+      if (k === 'end') return P.fix();
+      P.fix(); return showDone(P.done);
+    }
+    if (a === 'show-me') {
+      cs.guide = { problem: cs.problem, step: 0 }; cs.sheet = null; cs.problem = null; cs.banner = null;
+      renderCall(); speakStep(); return;
+    }
+    if (a === 'guide-repeat') { const s = guideStep(); if (s) say(s.t); return; }
+    if (a === 'guide-next') return guideNext();
+    if (a === 'guide-stop') { cs.guide = null; try { speechSynthesis.cancel(); } catch (x) {} return renderCall(); }
+    if (a === 'read-toggle') { st.readSteps = !st.readSteps; if (!st.readSteps) { try { speechSynthesis.cancel(); } catch (x) {} } return renderCall(); }
+    if (a === 'help-mic') {
+      clearTimeout(T.helpMic);
+      cs.helpListening = !cs.helpListening; renderCall();
+      if (cs.helpListening) {
+        // Prototype: pretend the person said "Mary can't see me".
+        T.helpMic = setTimeout(() => {
+          if (cs.sheet !== 'help') return;
+          cs.helpListening = false; problems().cantsee.setup();
+          cs.problem = 'cantsee'; cs.sheet = 'choice'; renderCall();
+          toast(`Heard: “${problems().cantsee.label}”`, false);
+        }, 2600);
+      }
       return;
     }
+    if (a === 'g-help') { cs.sheet = 'help'; return renderCall(); }
+    if (a === 'more') { cs.sheet = 'more'; return renderCall(); }
+    if (a === 'csheet-close') { clearTimeout(T.helpMic); cs.helpListening = false; cs.sheet = null; try { speechSynthesis.cancel(); } catch (x) {} return renderCall(); }
+    const confirmMsg = { 'more-add': 'Adding a person would start here.', 'more-msg': 'Sending a message would start here.', 'more-flip': 'Flipping the camera would start here.', 'more-fx': 'Effects would start here.' };
+    if (confirmMsg[a]) { cs.sheet = null; renderCall(); return toast(confirmMsg[a], false); }
+    if (a === 'wrong-flip') { cs.wrongCam = false; return showDone(`Done. ${callee().name} can see you now.`); }
     if (a === 'wrong-listen') return say(`Your back camera is on. ${callee().name} can see the ceiling.`);
     if (a === 'wrong-close') { cs.banner = null; return renderCall(); }
-    if (a === 'replay') return triggerWrong();
+    if (a === 'replay') { cs.sheet = null; cs.guide = null; return triggerWrong(true); }
+
+    // Try Simple View banner (shown once)
+    if (a === 'promo-open') { st.promoSeen = true; st.sheet = ['root', 'sv']; return render(); }
+    if (a === 'promo-x') { st.promoSeen = true; return render(); }
 
     // Screen sharing
     if (a === 'share-ask') { cs.sheet = null; st.shareConfirm = true; return render(); }
@@ -1140,7 +1311,7 @@ button { font-family: var(--font); color: inherit; }
   $('v-after').addEventListener('click', () => { st.before = false; render(); });
   $('restart').addEventListener('click', () => {
     clearCall(); resetSearch(); resetCall();
-    Object.assign(st, { before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View', tabs: { updates: false, communities: false }, call: null, phase: null, sharing: false, shareConfirm: false, dnd: null });
+    Object.assign(st, { before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View', tabs: { updates: false, communities: false }, call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true });
     $toast.classList.add('hide');
     render();
   });
