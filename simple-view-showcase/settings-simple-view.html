@@ -1050,18 +1050,24 @@ button { font-family: var(--font); color: inherit; }
     if (a === 'open-full') { st.sheet = ['root', 'full']; return render(); }
     if (a === 'toggle-sv') {
       st.simple = !st.simple;
-      if (!st.simple && (st.tab === 'updates' || st.tab === 'communities')) { /* all tabs exist in standard */ }
+      const body = $sheet.querySelector('.body'), y = body ? body.scrollTop : 0;
       render();
+      const nb = $sheet.querySelector('.body'); if (nb) nb.scrollTop = y;
+      const sw = $('sv-switch'); if (sw) sw.focus();
       toast(st.simple ? `${N()} is on. You can switch back here anytime.` : `${N()} is off. All tabs are back.`, st.simple);
       return;
     }
     if (a.startsWith('tabshow-')) {
       const k = a.slice(8), label = k === 'updates' ? 'Updates' : 'Communities';
       st.tabs[k] = !st.tabs[k];
-      if (st.tabs[k] && eff()) { st.sheet = null; st.tab = k; render(); return toast(`${label} tab added.`, true); }
+      // Stay on this page; only the bottom bar changes.
       if (!st.tabs[k] && st.tab === k && eff()) st.tab = 'chats';
+      const body = $sheet.querySelector('.body'), y = body ? body.scrollTop : 0;
       render();
-      return toast(st.tabs[k] ? `${label} will show when ${N()} is on.` : `${label} tab hidden.`, false);
+      const nb = $sheet.querySelector('.body'); if (nb) nb.scrollTop = y;
+      const sw = $sheet.querySelector(`[data-act="tabshow-${k}"]`); if (sw) sw.focus();
+      if (!eff()) return toast(st.tabs[k] ? `${label} will show when ${N()} is on.` : `${label} tab hidden.`, false);
+      return toast(st.tabs[k] ? `${label} tab added to the bottom bar.` : `${label} tab removed from the bottom bar.`, st.tabs[k]);
     }
     if (a === 'ask-family') return toast(`A message asking for help with ${N()} is ready to send to your family.`, false);
     if (a === 'name-test') { st.svName = st.svName === 'Simple View' ? 'Senior Mode' : 'Simple View'; return render(); }
