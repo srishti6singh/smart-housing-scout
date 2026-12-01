@@ -442,27 +442,15 @@ button.mini-wrap:active { background: var(--row-press); }
 .ts-big .fcard .fbtns { grid-template-columns: 1fr; }
 
 /* Full-size layout preview */
-#pview { position: absolute; inset: 0; z-index: 6; }
-.ql-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 0 14px; }
-.ql-card { width: 100%; height: 70%; background: #1C1C1E; border-radius: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); display: flex; flex-direction: column; padding: 14px 16px 16px; gap: 12px; }
-.ql-head { display: flex; align-items: center; gap: 10px; }
-.ql-head h2 { flex: 1; min-width: 0; margin: 0; font-size: calc(21px * var(--ts)); line-height: 1.2; font-weight: 700; color: #fff; }
-.pv-x, .cs-x { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3A3A3C; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
-.pv-x svg, .cs-x svg { width: 16px; height: 16px; }
-.ql-seg { display: grid; grid-template-columns: 1fr 1fr; background: #2C2C2E; border-radius: 12px; padding: 3px; gap: 3px; }
-.ql-seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #E5E5EA; font-family: var(--font); font-size: calc(17px * var(--ts)); font-weight: 600; cursor: pointer; }
-.ql-seg button[aria-pressed="true"] { background: #636366; color: #fff; }
-.ql-pic { flex: 1; min-height: 0; position: relative; border-radius: 16px; background: #0B0B0B; overflow: hidden; cursor: default; }
-.ql-shot { position: absolute; top: 50%; left: 50%; width: 390px; height: 797px; transform-origin: center; border-radius: 40px; border: 6px solid #48484A; overflow: hidden; background: var(--black); pointer-events: none; }
-.ql-shot .pv-page { position: absolute; top: 0; left: 0; right: 0; bottom: 83px; overflow: hidden; }
-.ql-shot.simple .pv-page { bottom: 96px; }
-.ql-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #F2F2F7; color: #111; font-size: 16px; font-weight: 600; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
-.ql-btns { display: grid; gap: 10px; }
-.ql-btns button { min-height: 52px; border-radius: 14px; font-family: var(--font); font-size: calc(18px * var(--ts)); font-weight: 600; cursor: pointer; }
-.ql-use { border: 0; background: var(--green); color: #000; }
-.ql-keep { border: 2px solid #636366; background: transparent; color: #fff; }
+.cs-x { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3A3A3C; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
+.cs-x svg { width: 16px; height: 16px; }
 .sv2 .switch::before { content: ""; position: absolute; inset: -6px -4px; }
-.sv-sum { font-size: calc(17px * var(--ts)); line-height: 1.35; color: var(--ink); margin: -20px 16px 28px; }
+.sv2 > .foot { margin: -24px 16px 26px; font-size: calc(15px * var(--ts)); line-height: 1.35; }
+.sv-in { animation: svIn .35s ease-out; }
+@keyframes svIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.svpic { width: 234px; height: 478px; box-sizing: content-box; margin: 0 auto 30px; border: 4px solid #48484A; border-radius: 30px; overflow: hidden; position: relative; background: var(--black); }
+.svshot { position: absolute; top: 0; left: 0; width: 390px; height: 797px; transform-origin: 0 0; transform: scale(0.6); pointer-events: none; --ts: 1; }
+.svshot-page { position: absolute; top: 0; left: 0; right: 0; bottom: 96px; overflow: hidden; }
 
 /* Standard Updates and Communities placeholders */
 .ph-l { display: block; height: 12px; border-radius: 6px; background: #2C2C2E; margin: 5px 0; }
@@ -498,6 +486,9 @@ button.mini-wrap:active { background: var(--row-press); }
 .ch-send { height: 56px; border-radius: 14px; border: 0; background: var(--green); color: #000; font-size: calc(20px * var(--ts)); font-weight: 800; display: flex; align-items: center; gap: 6px; padding: 0 18px; cursor: pointer; flex: none; }
 .ch-send svg { width: 24px; height: 24px; }
 .mact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lbtn.ra.playing { background: #0F2A1B; color: var(--green); }
+.lbtn.ra.playing svg path + path { animation: raWave 0.8s ease-in-out infinite; }
+@keyframes raWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 .mact .lbtn { margin-top: 0; flex: 1 1 0; justify-content: center; min-width: max-content; padding: 0 10px; white-space: nowrap; }
 .bub.me .lbtn { background: rgba(0,0,0,.28); }
 .bub.me .lbtn.on { background: #0F2A1B; }
@@ -512,6 +503,12 @@ button.mini-wrap:active { background: var(--row-press); }
 
 /* Do Not Disturb in chats (Version 2) */
 .sic { width: 1.15em; height: 1.15em; flex: none; }
+.ch-nrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ch-nrow .ch-name { flex: 0 1 auto; }
+.ch-sky { flex: none; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 10px 3px 6px; font-size: calc(17px * var(--ts)); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.ch-sky.day { background: #FFF8E7; color: #1E1E1E; }
+.ch-sky.night { background: #1B2440; color: #FFFFFF; }
+.ch-sky .sic { width: 1.3em; height: 1.3em; }
 .ch-head2 { flex: none; background: #161616; border-bottom: 0.5px solid #2C2C2E; padding: 6px 12px 10px 2px; display: flex; flex-direction: column; gap: 10px; }
 .ch-top { display: flex; align-items: center; gap: 8px; }
 .ch-top .avw { width: 52px; height: 52px; }
@@ -569,6 +566,10 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     <button type="button" data-ver="1" aria-pressed="false">Version 1</button>
     <button type="button" data-ver="2" aria-pressed="true">Version 2</button>
   </div>
+  <div class="seg" role="group" aria-label="Voice button word" id="stw">
+    <button type="button" data-stw="show" aria-pressed="true">Show text</button>
+    <button type="button" data-stw="convert" aria-pressed="false">Convert to text</button>
+  </div>
   <div class="seg" role="group" aria-label="Before or after">
     <button type="button" id="v-before" aria-pressed="false">Before</button>
     <button type="button" id="v-after" aria-pressed="true">After</button>
@@ -596,7 +597,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     <div class="peek" id="peek" aria-hidden="true" hidden></div>
     <div class="sheet" id="sheet" hidden></div>
     <div id="chat" hidden></div>
-    <div id="pview" class="pv" hidden></div>
     <div id="call" hidden></div>
     <div id="modal"></div>
     <div class="sharebar" id="sharebar" role="status" hidden></div>
@@ -755,13 +755,15 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   const skyIcon = (p) => (p.part === 'Night' ? I.moon : I.sun).replace('class="fsky"', 'class="sic"');
 
   /* ---------- State ---------- */
+  // Voice button word for testing: "Show text" (default) or "Convert to text" (?w=convert or #test-convert)
+  const TEST_STW = /[?&]w=convert(&|$)/.test(location.search) || location.hash === '#test-convert' ? 'convert' : 'show';
   const st = {
     before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View',
     tabs: { updates: false, communities: false },
     call: null, phase: null, sharing: false, shareConfirm: false, dnd: null,
     promoSeen: false, readSteps: true,
     // Version 2 additions
-    ver: 2, ts: 2, pv: null, fwd: null, callMin: false, miniPos: null
+    ver: 2, stw: TEST_STW, ts: 2, fwd: null, callMin: false, miniPos: null
   };
   const ui = { searching: false, query: '', listening: false, heard: null };
   const cs = {};
@@ -774,7 +776,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   const TS_NAME = ['Smallest', 'Small', 'Medium', 'Large', 'Largest'];
   // Test mode: ?test=1 (local file or server) or #test (artifact links only pass a plain #name).
   // Version 2 by default; ?test=1&v=1 or #test-v1 shows Version 1.
-  const TEST = /[?&]test=1(&|$)/.test(location.search) || /^#test(-v[12])?$/.test(location.hash);
+  const TEST = /[?&]test=1(&|$)/.test(location.search) || /^#test(-v[12]|-convert)?$/.test(location.hash);
   const TEST_VER = /[?&]v=1(&|$)/.test(location.search) || location.hash === '#test-v1' ? 1 : 2;
   const N = () => st.svName;
   const NS = () => st.svName.split(' ')[0];
@@ -897,26 +899,26 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       </div>`;
   }
 
-  // Version 2. Off: preview pictures → what changes → switch → footnote → ask family.
-  // On: switch → one summary line → text size → my favorite people → footnote.
+  // Version 2: the switch always sits first, with the footnote under it, so turning it on or off
+  // never moves it. Off: a picture of Simple Calls → what changes → ask family. On: text size → favorites.
+  let svAnim = false;
+  function svPic() {
+    const { page, bar } = withLayout(true, 'calls', () => ({ page: tabHtml(), bar: tabbar() }));
+    return `<div class="svpic" role="img" aria-label="Picture of the ${N()} Calls screen: large photo cards with Call and Video buttons">
+        <div class="svshot" aria-hidden="true" inert><div class="svshot-page">${page}</div>${bar}</div>
+      </div>`;
+  }
   function svPage2() {
-    const card = (key, mini, cap) => `<button class="mini-wrap" data-act="pv-${key}" aria-label="Preview of ${key === 'simple' ? N() : 'Standard view'}">
-        ${mini}<span class="mini-cap ${(key === 'simple') === st.simple ? 'sel' : ''}">${cap}</span><span class="mini-tap" aria-hidden="true">Tap to see</span>
-      </button>`;
-    const sw = `<div class="group">
+    const anim = svAnim ? ' sv-in' : ''; svAnim = false;
+    const nav = `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>`;
+    const top = `<div class="group">
           <div class="row" style="padding-left:16px;cursor:default">
             <label class="lbl" for="sv-switch" style="cursor:pointer">${N()}</label>
             <button class="switch lg" id="sv-switch" role="switch" aria-checked="${st.simple}" data-act="toggle-sv" aria-label="${N()}"></button>
           </div>
-        </div>`;
-    const foot = `<p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
-    const nav = `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>`;
-    if (st.simple) {
-      return `${nav}
-      <div class="body sv2">
-        ${sw}
-        <p class="sv-sum">${N()} is on: bigger text, your favorite people as photo cards, and help when you ask.</p>
-        <label class="sec-h" for="ts" style="display:block">Text size</label>
+        </div>
+        <p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
+    const more = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
         <div class="group ts">
           <p class="ts-sample">Hello Mumma, how are you?</p>
           <div class="ts-row">
@@ -927,72 +929,31 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
         </div>
-        <div class="group">${row({ icon: I.heart, title: 'My favorite people' })}</div>
-        ${foot}
-        <button class="nametest" data-act="name-test">Name test</button>
-      </div>`;
-    }
-    return `${nav}
-      <div class="body sv2">
-        <div class="group tight preview">
-          ${card('standard', miniStandard(), 'Standard')}
-          ${card('simple', miniSimple(), NS())}
-        </div>
+        <div class="group">${row({ icon: I.heart, title: 'My favorite people' })}</div>`
+      : `<p class="sec-h">${N()} looks like this</p>
+        ${svPic()}
         <p class="sec-h">What changes in ${N()}</p>
         <div class="group feat">
           ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
           ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
           ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
         </div>
-        ${sw}
-        ${foot}
-        <button class="link" data-act="ask-family">Ask family to help set this up</button>
+        <button class="link" data-act="ask-family">Ask family to help set this up</button>`;
+    return `${nav}
+      <div class="body sv2">
+        ${top}
+        <div class="sv-more${anim}">${more}</div>
         <button class="nametest" data-act="name-test">Name test</button>
       </div>`;
   }
 
-  // Full-size preview of a layout (Chats or Calls), opened from the preview cards
+  // Render a layout with temporary state (used for the picture on the Simple View page)
   function withLayout(simple, tab, fn) {
     const keep = { simple: st.simple, before: st.before, sheet: st.sheet, tab: st.tab, promoSeen: st.promoSeen }, keepUi = { ...ui };
     Object.assign(st, { simple, before: false, sheet: null, tab, promoSeen: true });
     Object.assign(ui, { searching: false, listening: false, heard: null });
     try { return fn(); } finally { Object.assign(st, keep); Object.assign(ui, keepUi); }
   }
-  // Quick Look: a picture of the layout in a card over the blurred settings page
-  function pviewHtml() {
-    const simple = st.pv.mode === 'simple';
-    const { page, bar } = withLayout(simple, 'calls', () => ({ page: tabHtml(), bar: tabbar() }));
-    const seg = (k, l) => `<button data-act="pv-${k}" aria-pressed="${st.pv.mode === k}">${l}</button>`;
-    return `<div class="ql-scrim" data-act="pv-scrim">
-        <div class="ql-card" role="dialog" aria-modal="true" aria-labelledby="ql-t">
-          <div class="ql-head">
-            <h2 id="ql-t">Preview of ${simple ? N() : 'Standard view'}</h2>
-            <button class="pv-x" data-act="pv-close" aria-label="Close">${I.x}</button>
-          </div>
-          <div class="ql-seg" role="group" aria-label="Which preview">${seg('standard', 'Standard')}${seg('simple', 'Simple')}</div>
-          <div class="ql-pic" data-act="pv-pic" role="img" aria-label="Picture of the ${simple ? N() : 'Standard'} Calls screen">
-            <div class="ql-shot ${simple ? 'simple' : ''}" aria-hidden="true" inert><div class="pv-page">${page}</div>${bar}</div>
-            <div class="ql-note" id="ql-note" role="status" hidden>This is only a preview</div>
-          </div>
-          <div class="ql-btns">
-            <button class="ql-use" data-act="pv-use">Use ${N()}</button>
-            <button class="ql-keep" data-act="pv-close">Keep Standard view</button>
-          </div>
-        </div>
-      </div>`;
-  }
-  function renderPview() {
-    const $pv = $('pview');
-    if (!st.pv) { $pv.hidden = true; $pv.innerHTML = ''; return; }
-    $pv.hidden = false;
-    $pv.style.setProperty('--ts', st.pv.mode === 'simple' ? TS[st.ts] : 1);
-    $pv.innerHTML = pviewHtml();
-    // Fit the whole phone screen into the picture area
-    const pic = $pv.querySelector('.ql-pic'), shot = $pv.querySelector('.ql-shot');
-    const k = Math.min((pic.clientHeight - 8) / 797, (pic.clientWidth - 8) / 390);
-    shot.style.transform = `translate(-50%, -50%) scale(${k})`;
-  }
-
   function sheetHtml() {
     let top = st.sheet[st.sheet.length - 1];
     if (st.before && top === 'sv') top = 'root';
@@ -1574,7 +1535,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     return THREADS[id];
   }
   const wave = (seed, n = 26) => Array.from({ length: n }, (_, i) => `<i style="height:${6 + ((i * 7 + seed * 5) % 19)}px"></i>`).join('');
-  const chatUI = { rec: null };
+  const chatUI = { rec: null, shown: {} };
+  const stwLabel = () => (st.stw === 'convert' ? 'Convert to text' : 'Show text');
 
   function simpleChat() {
     const id = st.chat, p = PEOPLE[id];
@@ -1584,8 +1546,18 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         ? `<div class="voice"><button class="vplay" data-act="play-${i}" aria-label="Play voice message, ${m.len} long">${play}</button><span class="wave" aria-hidden="true">${wave(i)}</span><span class="vlen">${m.len}</span></div><div class="vtext">${esc(m.text || 'Voice message')}</div>`
         : esc(m.text);
       if (V2()) {
-        const acts = `<div class="mact">${listen(i)}<button class="lbtn" data-act="fwd-${i}">${I.fwd}<span>Forward</span></button></div>`;
-        return `<div class="bub ${m.from} has-acts">${m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : ''}${body}<time>${tf(m.time)}</time>${acts}</div>`;
+        // Voice: only the voice, with a "Show text" button. Text: only the text, with "Read aloud".
+        const fwdB = `<button class="lbtn" data-act="fwd-${i}">${I.fwd}<span>Forward</span></button>`;
+        const tag = m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : '';
+        if (m.voice) {
+          const open = !!chatUI.shown[`${id}:${i}`], has = !!m.text;
+          const vbody = `<div class="voice"><button class="vplay" data-act="play-${i}" aria-label="Play voice message, ${m.len} long">${play}</button><span class="wave" aria-hidden="true">${wave(i)}</span><span class="vlen">${m.len}</span></div>`;
+          const words = has ? `<div class="vtext" id="vt-${i}" ${open ? '' : 'hidden'}>${esc(m.text)}</div>` : '';
+          const tbtn = has ? `<button class="lbtn" data-act="vtx-${i}" aria-expanded="${open}" aria-controls="vt-${i}">${I.text}<span>${open ? 'Hide text' : stwLabel()}</span></button>` : '';
+          return `<div class="bub ${m.from} has-acts">${tag}${vbody}${words}<time>${tf(m.time)}</time><div class="mact">${tbtn}${fwdB}</div></div>`;
+        }
+        const ra = `<button class="lbtn ra" data-act="ra-${i}">${I.speaker}<span>Read aloud</span></button>`;
+        return `<div class="bub ${m.from} has-acts">${tag}${esc(m.text)}<time>${tf(m.time)}</time><div class="mact">${ra}${fwdB}</div></div>`;
       }
       return `<div class="bub ${m.from}">${body}<time>${m.time}</time>${m.from === 'them' ? listen(i) : ''}</div>`;
     }).join('');
@@ -1599,14 +1571,16 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         <button class="ch-btn" data-act="video-${id}" aria-label="Video call ${p.name}">${I.video}Video</button>`;
     if (V2()) {
       // Same time and Do Not Disturb info as the Calls cards
-      const status = p.time ? `<div class="ch-st">${skyIcon(p)}<span>${p.time} · ${p.part}</span></div>` : '';
+      // Same day/night signal as the Calls card: sun or moon + local time, no place name
+      const night = p.part === 'Night';
+      const sky = p.time ? `<span class="ch-sky ${night ? 'night' : 'day'}" aria-label="${p.time}, ${night ? 'night' : 'day'} for ${pron(p).o}">${skyIcon(p)}${p.time}</span>` : '';
       const dnd = p.dnd ? `<div class="ch-st dnd">${I.bellOff.replace('<svg', '<svg class="sic bell"')}<span>Do Not Disturb on</span></div>` : '';
       const note = p.dnd ? dndNote(p) : '';
       return `<div class="ch-head2">
           <div class="ch-top">
             <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
             ${avatar(id, 'circle')}
-            <div class="ch-who"><span class="ch-name">${p.name}</span>${status}${dnd}</div>
+            <div class="ch-who"><div class="ch-nrow"><span class="ch-name">${p.name}</span>${sky}</div>${dnd}</div>
           </div>
           ${callBtns ? `<div class="ch-calls">${callBtns}</div>` : ''}
         </div>${note}
@@ -1706,7 +1680,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       }, 5000);
     }
   }
-  function closeChat() { stopRec(); chatUI.rec = null; st.chat = null; chatUI.dnd = null; clearTimeout(T.dnd); }
+  function closeChat() { stopRec(); chatUI.rec = null; chatUI.shown = {}; st.chat = null; chatUI.dnd = null; clearTimeout(T.dnd); }
 
   /* ---------- Render ---------- */
   function applyTs() {
@@ -1717,10 +1691,9 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   }
   function render() {
     const simple = eff();
-    if (!V2()) { st.callMin = false; st.pv = null; st.fwd = null; }
+    if (!V2()) { st.callMin = false; st.fwd = null; }
     if (V2() && simple && (st.tab === 'updates' || st.tab === 'communities')) st.tab = 'chats';
     if (st.callMin && !(st.call && simple)) st.callMin = false;
-    if (st.pv && !(st.sheet && st.sheet[st.sheet.length - 1] === 'sv' && !st.before)) st.pv = null;
     if (!st.chat) st.fwd = null;
     applyTs();
     const full = st.call && !st.callMin;
@@ -1732,7 +1705,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (full) {
       $call.hidden = false;
       $sheet.hidden = true; $peek.hidden = true; $page.hidden = true; $tab.innerHTML = '';
-      renderPview();
       renderCall();
     } else {
       if (st.call) { $call.hidden = false; renderMini(); }
@@ -1745,14 +1717,12 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       if (!eff() && chatUI.rec) { stopRec(); chatUI.rec = null; }
       renderChat();
       if (st.chat) $tab.innerHTML = '';
-      renderPview();
       $modal.innerHTML = modalHtml();
     }
     meta();
   }
 
   function currentKey() {
-    if (st.pv) return null;
     if (st.call && !st.callMin) return eff() ? (st.phase === 'ringing' ? 'F' : 'G') : null;
     if (st.chat) return eff() ? 'H' : null;
     if (st.sheet) {
@@ -1769,7 +1739,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const k = currentKey();
     const L = { A: 'Screen A · Settings', B: `Screen B · ${N()} page`, C: `Screen C · Settings in ${N()}`, D: `Screen D · Calls in ${N()}`, F: `Screen F · Ringing in ${N()}`, G: `Screen G · In call in ${N()}`, H: `Screen H · Chat in ${N()}` };
     const vp = `Version ${st.ver} · `;
-    if (st.pv) return `${vp}Screen B · Quick Look preview: ${st.pv.mode === 'simple' ? N() : 'Standard view'}`;
     if (k) return vp + L[k] + (st.callMin ? ' · call in small window' : '');
     const pre = vp + (st.before ? 'Before' : eff() ? N() : 'Standard');
     if (st.call && !st.callMin) return `${pre} · ${st.phase === 'ringing' ? 'ringing' : 'in call'}`;
@@ -1784,6 +1753,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     $('v-after').setAttribute('aria-pressed', !st.before);
     document.querySelectorAll('#jump button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k));
     document.querySelectorAll('#ver button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.ver === st.ver));
+    document.querySelectorAll('#stw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.stw === st.stw));
+    $('stw').style.display = V2() ? '' : 'none';
     if (!TEST) try { const v = st.ver === 1 ? 'v1' : ''; const h = k ? `#${v ? v + '-' : ''}screen-${k.toLowerCase()}` : (v ? '#v1' : ''); if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch (e) {}
   }
 
@@ -1791,7 +1762,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
 
   function jump(to) {
     clearCall(); resetSearch(); closeChat();
-    st.callMin = false; st.pv = null; st.fwd = null;
+    st.callMin = false; st.fwd = null;
     st.before = false; st.dnd = null; st.shareConfirm = false; $toast.classList.add('hide');
     if (to === 'A') { st.simple = false; st.call = null; st.sheet = ['root']; st.tab = 'you'; }
     if (to === 'B') { st.call = null; st.sheet = ['root', 'sv']; st.tab = 'you'; }
@@ -1814,24 +1785,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const a = el.dataset.act;
     if (a === 'noop') return;
     if (a === 'sheet-scrim') { if (e.target === el) { cs.sheet = null; renderCall(); } return; }
-
-    // Version 2: Quick Look preview (a picture; only its ✕, switch and two buttons work)
-    if (el.closest('#pview')) {
-      const back = () => { const k = st.pv.mode; st.pv = null; render(); const b = $sheet.querySelector(`[data-act="pv-${k}"]`) || $('sv-switch'); if (b) b.focus(); };
-      if (a === 'pv-close' || (a === 'pv-scrim' && e.target === el)) return back();
-      if (a === 'pv-standard' || a === 'pv-simple') { st.pv.mode = a.slice(3); renderPview(); meta(); const b = $('pview').querySelector(`[data-act="${a}"]`); if (b) b.focus(); return; }
-      if (a === 'pv-use') {
-        st.pv = null; st.simple = true; render();
-        const sw = $('sv-switch'); if (sw) sw.focus();
-        return toast(`${N()} is on. You can switch back here anytime.`, true);
-      }
-      if (a === 'pv-pic') {
-        const n = $('ql-note'); if (!n) return;
-        n.hidden = false; clearTimeout(T.qln); T.qln = setTimeout(() => { const m = $('ql-note'); if (m) m.hidden = true; }, 2000);
-      }
-      return;
-    }
-    if (a === 'pv-standard' || a === 'pv-simple') { st.pv = { mode: a.slice(3) }; render(); const x = document.querySelector('.pv-x'); if (x) x.focus(); return; }
 
     // Version 2: forward a message
     if (a.startsWith('fwd-') && /^fwd-\d+$/.test(a)) { st.fwd = +a.slice(4); $modal.innerHTML = modalHtml(); const x = $modal.querySelector('.cs-x'); if (x) x.focus({ preventScroll: true }); return; }
@@ -1877,7 +1830,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'open-sv') { st.sheet = ['root', 'sv']; return render(); }
     if (a === 'open-full') { st.sheet = ['root', 'full']; return render(); }
     if (a === 'toggle-sv') {
-      st.simple = !st.simple;
+      st.simple = !st.simple; svAnim = V2();
       const body = $sheet.querySelector('.body'), y = body ? body.scrollTop : 0;
       render();
       const nb = $sheet.querySelector('.body'); if (nb) nb.scrollTop = y;
@@ -1927,6 +1880,20 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'dnd-open') { if (chatUI.dnd) { chatUI.dnd.min = false; chatUI.dnd.user = true; } setDndNote(); const n = $('dndnote'); if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } return; }
     if (a.startsWith('openchat-')) { resetSearch(); st.chat = a.slice(9); return render(); }
     if (a === 'chat-back') { closeChat(); return render(); }
+    if (/^vtx-\d+$/.test(a)) {
+      const i = +a.slice(4), k = `${st.chat}:${i}`, open = !chatUI.shown[k];
+      chatUI.shown[k] = open;
+      const w = $(`vt-${i}`); if (w) w.hidden = !open;
+      el.setAttribute('aria-expanded', open); el.querySelector('span').textContent = open ? 'Hide text' : stwLabel();
+      return;
+    }
+    if (/^ra-\d+$/.test(a)) {
+      const m = thread(st.chat)[+a.slice(3)]; if (!m || el.classList.contains('playing')) return;
+      el.classList.add('playing'); el.setAttribute('aria-label', 'Reading aloud');
+      say(m.text);
+      setTimeout(() => { el.classList.remove('playing'); el.removeAttribute('aria-label'); }, 3000);
+      return;
+    }
     if (a.startsWith('listen-')) {
       const m = thread(st.chat)[+a.slice(7)]; if (!m || el.classList.contains('on')) return;
       el.classList.add('on'); el.querySelector('span').textContent = 'Reading out loud...';
@@ -1954,7 +1921,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       const len = recLen();
       stopRec(); chatUI.rec = null;
       thread(st.chat).push({ from: 'me', voice: true, len, text: r.words.join(' '), time: 'Now' });
-      renderChat(); return toast('Voice message sent.', true);
+      renderChat(); if (!V2()) toast('Voice message sent.', true); return;
     }
 
     // Call screens
@@ -2055,9 +2022,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   };
   $call.addEventListener('pointerup', endDrag);
   $call.addEventListener('pointercancel', endDrag);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && st.pv) { const x = document.querySelector('#pview .pv-x'); if (x) x.click(); }
-  });
   $call.addEventListener('keydown', (e) => {
     if (st.callMin && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); st.callMin = false; render(); }
   });
@@ -2075,7 +2039,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (!text) return;
     thread(st.chat).push({ from: 'me', text, time: 'Now' });
     renderChat(); const n = $('chin'); if (n) n.focus();
-    if (V2()) toast('Message sent.', true);
   });
 
   $phone.addEventListener('input', (e) => {
@@ -2107,7 +2070,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     Object.assign(st, {
       before: false, simple: false, svName: 'Simple View', tabs: { updates: false, communities: false },
       call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true,
-      ts: 2, pv: null, fwd: null, callMin: false, miniPos: null, ver: TEST ? TEST_VER : st.ver,
+      ts: 2, fwd: null, callMin: false, miniPos: null, ver: TEST ? TEST_VER : st.ver,
       // Test mode starts on standard Chats with the Try Simple View banner; the demo starts in Settings.
       tab: TEST ? 'chats' : 'you', sheet: TEST ? null : ['root']
     });
@@ -2132,10 +2095,14 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   // Version 1 / Version 2 switch (stays on the same screen where it can)
   $('ver').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ver]'); if (!b) return;
-    st.ver = +b.dataset.ver; st.callMin = false; st.pv = null; st.fwd = null;
+    st.ver = +b.dataset.ver; st.callMin = false; st.fwd = null;
     if (st.chat && st.call) closeChat();
     if (st.call) cs.sheet = null;
     render();
+  });
+  $('stw').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stw]'); if (!b) return;
+    st.stw = b.dataset.stw; render();
   });
   $('jump').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) jump(b.dataset.go); });
   function fromHash() {
