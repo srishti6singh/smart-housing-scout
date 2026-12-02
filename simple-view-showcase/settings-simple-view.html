@@ -942,7 +942,15 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           </div>
         </div>
         <p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
-    const more = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
+    // Always: what changes + ask family. When on, text size and favorite people follow.
+    const changes = `<p class="sec-h">What changes in ${N()}</p>
+        <div class="group feat">
+          ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
+          ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
+          ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
+        </div>
+        <button class="link" data-act="ask-family">Ask family to help set this up</button>`;
+    const onExtra = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
         <div class="group ts">
           <p class="ts-sample">Hello Mumma, how are you?</p>
           <div class="ts-row">
@@ -953,22 +961,16 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
         </div>
-        <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>`
-      : `<p class="sec-h">What changes in ${N()}</p>
-        <div class="group feat">
-          ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
-          ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
-          ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
-        </div>
-        <button class="link" data-act="ask-family">Ask family to help set this up</button>`;
+        <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>` : '';
+    const more = changes + (onExtra ? `<div class="${anim.trim()}">${onExtra}</div>` : '');
     // Side-by-side pictures; tapping one chooses that view
     const pick = (key, mini, cap) => {
       const on = (key === 'simple') === st.simple;
-      return `<button class="mini-wrap pick ${on ? 'on' : ''}" data-act="pick-${key}" aria-pressed="${on}" aria-label="${cap}${on ? ', selected' : ''}">
-          ${mini}<span class="mini-cap ${on ? 'sel' : ''}">${cap}</span><span class="pick-state">${on ? `${I.check}Selected` : 'Tap to choose'}</span>
+      return `<button class="mini-wrap pick ${on ? 'on' : ''}" data-act="pick-${key}" aria-pressed="${on}" aria-label="${cap}${on ? ', on now' : ', tap to use'}">
+          ${mini}<span class="mini-cap ${on ? 'sel' : ''}">${cap}</span><span class="pick-state">${on ? `${I.check}On now` : 'Tap to use'}</span>
         </button>`;
     };
-    const compare = `<p class="sec-h">Standard and ${N()}</p>
+    const compare = `<p class="sec-h">Choose how it looks</p>
         <div class="group tight preview">
           ${pick('standard', miniStandard(), 'Standard')}
           ${pick('simple', miniSimple(), N())}
@@ -977,7 +979,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       <div class="body sv2">
         ${top}
         ${compare}
-        <div class="sv-more${anim}">${more}</div>
+        <div class="sv-more">${more}</div>
         <button class="nametest" data-act="name-test">Name test</button>
       </div>`;
   }
@@ -1927,9 +1929,16 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       st.simple = !st.simple; svAnim = V2();
       const body = $sheet.querySelector('.body'), y = body ? body.scrollTop : 0;
       render();
-      const nb = $sheet.querySelector('.body'); if (nb) nb.scrollTop = y;
-      const sw = a === 'toggle-sv' ? $('sv-switch') : $sheet.querySelector(`[data-act="${a}"]`); if (sw) sw.focus();
-      toast(st.simple ? `${N()} is on. You can switch back here anytime.` : `${N()} is off. All tabs are back.`, st.simple);
+      const nb = $sheet.querySelector('.body');
+      if (nb) {
+        // Version 2: if the page got shorter, add space at the bottom so the switch and pictures stay put
+        const short = y - (nb.scrollHeight - nb.clientHeight);
+        if (V2() && short > 0) nb.style.paddingBottom = `${parseFloat(getComputedStyle(nb).paddingBottom) + short}px`;
+        nb.scrollTop = y;
+      }
+      const sw = a === 'toggle-sv' ? $('sv-switch') : $sheet.querySelector(`[data-act="${a}"]`); if (sw) sw.focus(V2() ? { preventScroll: true } : undefined);
+      if (V2()) toast(st.simple ? `${N()} is on. You can switch back anytime.` : 'Standard view is on. You can switch back anytime.', st.simple);
+      else toast(st.simple ? `${N()} is on. You can switch back here anytime.` : `${N()} is off. All tabs are back.`, st.simple);
       return;
     }
     if (a.startsWith('tabshow-')) {
