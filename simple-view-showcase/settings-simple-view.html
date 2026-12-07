@@ -946,7 +946,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           </div>
         </div>
         <p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
-    // Always: what changes. When on, text size, tabs to show and favorite people follow.
+    // Always: what changes. When on, text size, favorite people and tabs to show come first.
     const changes = `<p class="sec-h">What changes in ${N()}</p>
         <div class="group feat">
           ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
@@ -968,10 +968,11 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
         </div>
+        <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>
         <p class="sec-h">Tabs to show</p>
-        <div class="group">${tabSw('updates', 'Updates')}${tabSw('communities', 'Communities')}</div>
-        <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>` : '';
-    const more = changes + (onExtra ? `<div class="${anim.trim()}">${onExtra}</div>` : '');
+        <div class="group">${tabSw('updates', 'Updates')}${tabSw('communities', 'Communities')}</div>` : '';
+    // On: text size → favorite people → tabs to show, then what changes at the very bottom. Off: what changes only.
+    const more = (onExtra ? `<div class="${anim.trim()}">${onExtra}</div>` : '') + changes;
     // Side-by-side pictures; tapping one chooses that view
     const pick = (key, mini, cap) => {
       const on = (key === 'simple') === st.simple;
