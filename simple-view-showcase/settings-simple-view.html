@@ -1,4 +1,4 @@
-<title>Simple View Settings</title>
+<title>Simple View: Staying Connected, Staying Independent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one 390x844 iPhone frame in the dark messaging-app style. Layers: tab page, Settings sheet, call screen, pop-ups. Outside the frame: Before/After, screen jump bar, label. */
@@ -36,11 +36,13 @@ button { font-family: var(--font); color: inherit; }
 :focus-visible { outline: 3px solid #0A84FF; outline-offset: 2px; }
 
 /* Outside-frame controls */
-.meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; font-size: 14px; }
-.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; background: #3A3A3C; border-radius: 9px; padding: 2px; }
-.seg button { border: 0; background: transparent; color: var(--desk-ink); font: 600 13px var(--font); padding: 6px 12px; border-radius: 7px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: #636366; }
-.meta .plain { border: 1px solid #636366; background: transparent; color: var(--desk-ink); font: 600 13px var(--font); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.meta { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 14px; max-width: 100%; }
+.meta-row { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.seg button, .meta .plain { min-height: 44px; border: 1px solid rgba(235,235,240,.5); background: transparent; color: var(--desk-ink); font: 600 14px var(--font); padding: 0 14px; border-radius: 10px; cursor: pointer; }
+.seg button:hover, .meta .plain:hover { border-color: #EBEBF0; }
+.seg button[aria-pressed="true"] { background: #EBEBF0; border-color: #EBEBF0; color: #1C1C1E; }
+.meta .plain { border-radius: 999px; }
 .where { font-size: 13px; color: #AEAEB2; min-height: 18px; text-align: center; }
 
 .stage { width: calc(390px * var(--s)); height: calc(844px * var(--s)); flex: none; }
@@ -587,28 +589,30 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
 </style>
 
 <div class="meta">
-  <div class="seg" role="group" aria-label="Prototype version" id="ver">
-    <button type="button" data-ver="1" aria-pressed="false">Version 1</button>
-    <button type="button" data-ver="2" aria-pressed="true">Version 2</button>
+  <div class="meta-row">
+    <div class="seg" role="group" aria-label="Prototype version" id="ver">
+      <button type="button" data-ver="1" aria-pressed="false">Version 1</button>
+      <button type="button" data-ver="2" aria-pressed="true">Version 2</button>
+    </div>
+    <div class="seg" role="group" aria-label="Standard or with Simple View">
+      <button type="button" id="v-before" aria-pressed="false">Standard WhatsApp</button>
+      <button type="button" id="v-after" aria-pressed="true">With Simple View</button>
+    </div>
+    <div class="seg" role="group" aria-label="Voice button word" id="stw">
+      <button type="button" data-stw="show" aria-pressed="true">Show text</button>
+      <button type="button" data-stw="convert" aria-pressed="false">Convert to text</button>
+    </div>
+    <button type="button" class="plain" id="restart">Start over</button>
   </div>
-  <div class="seg" role="group" aria-label="Voice button word" id="stw">
-    <button type="button" data-stw="show" aria-pressed="true">Show text</button>
-    <button type="button" data-stw="convert" aria-pressed="false">Convert to text</button>
-  </div>
-  <div class="seg" role="group" aria-label="Before or after">
-    <button type="button" id="v-before" aria-pressed="false">Before</button>
-    <button type="button" id="v-after" aria-pressed="true">After</button>
-  </div>
-  <div class="seg" role="group" aria-label="Jump to screen" id="jump">
-    <button type="button" data-go="A">A</button>
-    <button type="button" data-go="B">B</button>
-    <button type="button" data-go="C">C</button>
+  <div class="meta-row seg" role="group" aria-label="Jump to screen" id="jump">
+    <button type="button" data-go="A">A · Settings</button>
+    <button type="button" data-go="B">B · Simple View page</button>
+    <button type="button" data-go="C">C · Settings in Simple View</button>
     <button type="button" data-go="D">D · Calls</button>
     <button type="button" data-go="F">F · Ringing</button>
     <button type="button" data-go="G">G · In call</button>
     <button type="button" data-go="H">H · Chat</button>
   </div>
-  <button type="button" class="plain" id="restart">Start over</button>
 </div>
 <div class="where" id="where" aria-live="polite"></div>
 <div class="stage">
@@ -942,14 +946,17 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           </div>
         </div>
         <p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
-    // Always: what changes + ask family. When on, text size and favorite people follow.
+    // Always: what changes. When on, text size, tabs to show and favorite people follow.
     const changes = `<p class="sec-h">What changes in ${N()}</p>
         <div class="group feat">
           ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
           ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
           ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
-        </div>
-        <button class="link" data-act="ask-family">Ask family to help set this up</button>`;
+        </div>`;
+    const tabSw = (key, label) => `<div class="swrow">
+        <span class="lbl">${label}</span>
+        <button class="switch lg" role="switch" aria-checked="${st.tabs[key]}" aria-label="Show ${label} tab" data-act="tabshow-${key}"></button>
+      </div>`;
     const onExtra = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
         <div class="group ts">
           <p class="ts-sample">Hello Mumma, how are you?</p>
@@ -961,6 +968,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
         </div>
+        <p class="sec-h">Tabs to show</p>
+        <div class="group">${tabSw('updates', 'Updates')}${tabSw('communities', 'Communities')}</div>
         <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>` : '';
     const more = changes + (onExtra ? `<div class="${anim.trim()}">${onExtra}</div>` : '');
     // Side-by-side pictures; tapping one chooses that view
@@ -1174,7 +1183,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   function tabHtml() {
     const t = st.tab === 'you' ? 'chats' : st.tab;
     if (V2() && !eff() && (t === 'updates' || t === 'communities')) return stdPlaceholder(TABNAME[t]);
-    if (V2() && eff() && (t === 'updates' || t === 'communities')) return simpleChats();
+    if (V2() && eff() && (t === 'updates' || t === 'communities') && !st.tabs[t]) return simpleChats();
     if (eff()) return ({ chats: simpleChats, calls: simpleCalls, updates: simpleUpdates, communities: simpleCommunities })[t]();
     return ({ chats: stdChats, calls: stdCalls, updates: stdUpdates, communities: stdCommunities })[t]();
   }
@@ -1185,8 +1194,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const tb = (key, icon, label) => `<button class="tab ${you === key ? 'sel' : ''}" data-act="tab-${key}" ${you === key ? 'aria-current="page"' : ''}>${icon}${label}</button>`;
     if (eff()) {
       const list = [['chats', I.chats, 'Chats'], ['calls', I.phone, 'Calls']];
-      if (st.tabs.updates && !V2()) list.push(['updates', I.updates, 'Updates']);
-      if (st.tabs.communities && !V2()) list.push(['communities', I.comm, 'Communities']);
+      if (st.tabs.updates) list.push(['updates', I.updates, 'Updates']);
+      if (st.tabs.communities) list.push(['communities', I.comm, 'Communities']);
       list.push(['you', youAv, 'You']);
       return `<nav class="tabbar big n${list.length}" style="grid-template-columns:repeat(${list.length},1fr)" aria-label="Tabs">${list.map((x) => tb(...x)).join('')}</nav>`;
     }
@@ -1768,7 +1777,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   function render() {
     const simple = eff();
     if (!V2()) { st.callMin = false; st.fwd = null; }
-    if (V2() && simple && (st.tab === 'updates' || st.tab === 'communities')) st.tab = 'chats';
+    if (V2() && simple && (st.tab === 'updates' || st.tab === 'communities') && !st.tabs[st.tab]) st.tab = 'chats';
     if (st.callMin && !(st.call && simple)) st.callMin = false;
     if (!st.chat) st.fwd = null;
     applyTs();
