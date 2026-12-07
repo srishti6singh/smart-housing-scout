@@ -478,6 +478,12 @@ button.mini-wrap:active { background: var(--row-press); }
 .pick-state { display: inline-flex; align-items: center; gap: 4px; font-size: calc(15px * var(--ts)); font-weight: 600; color: var(--ink-2); margin-top: -2px; }
 .pick.on .pick-state { color: var(--green); }
 .pick-state svg { width: 16px; height: 16px; }
+/* Simple View on: the pictures shrink to half-height thumbnails, picture left and labels right */
+.preview.thumbs { padding: 8px; gap: 8px; }
+.thumbs .pick { display: grid; grid-template-columns: 66px 1fr; grid-template-rows: 1fr 1fr; column-gap: 10px; align-items: center; justify-items: start; text-align: left; padding: 8px; min-height: 134px; }
+.thumbs .mini { grid-row: 1 / span 2; transform: scale(.5); transform-origin: top left; margin: 0 -66px -118px 0; align-self: start; }
+.thumbs .mini-cap { align-self: end; line-height: 1.2; }
+.thumbs .pick-state { align-self: start; margin-top: 4px; }
 
 /* Standard Updates and Communities placeholders */
 .ph-l { display: block; height: 12px; border-radius: 6px; background: #2C2C2E; margin: 5px 0; }
@@ -981,7 +987,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         </button>`;
     };
     const compare = `<p class="sec-h">Choose how it looks</p>
-        <div class="group tight preview">
+        <div class="group tight preview${st.simple ? ' thumbs' : ''}">
           ${pick('standard', miniStandard(), 'Standard')}
           ${pick('simple', miniSimple(), N())}
         </div>`;
