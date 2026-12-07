@@ -1,4 +1,4 @@
-<title>Simple View Settings</title>
+<title>Simple View: Staying Connected, Staying Independent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one 390x844 iPhone frame in the dark messaging-app style. Layers: tab page, Settings sheet, call screen, pop-ups. Outside the frame: Before/After, screen jump bar, label. */
@@ -36,11 +36,13 @@ button { font-family: var(--font); color: inherit; }
 :focus-visible { outline: 3px solid #0A84FF; outline-offset: 2px; }
 
 /* Outside-frame controls */
-.meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; font-size: 14px; }
-.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; background: #3A3A3C; border-radius: 9px; padding: 2px; }
-.seg button { border: 0; background: transparent; color: var(--desk-ink); font: 600 13px var(--font); padding: 6px 12px; border-radius: 7px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: #636366; }
-.meta .plain { border: 1px solid #636366; background: transparent; color: var(--desk-ink); font: 600 13px var(--font); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.meta { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 14px; max-width: 100%; }
+.meta-row { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.seg button, .meta .plain { min-height: 44px; border: 1px solid rgba(235,235,240,.5); background: transparent; color: var(--desk-ink); font: 600 14px var(--font); padding: 0 14px; border-radius: 10px; cursor: pointer; }
+.seg button:hover, .meta .plain:hover { border-color: #EBEBF0; }
+.seg button[aria-pressed="true"] { background: #EBEBF0; border-color: #EBEBF0; color: #1C1C1E; }
+.meta .plain { border-radius: 999px; }
 .where { font-size: 13px; color: #AEAEB2; min-height: 18px; text-align: center; }
 
 .stage { width: calc(390px * var(--s)); height: calc(844px * var(--s)); flex: none; }
@@ -442,27 +444,40 @@ button.mini-wrap:active { background: var(--row-press); }
 .ts-big .fcard .fbtns { grid-template-columns: 1fr; }
 
 /* Full-size layout preview */
-#pview { position: absolute; inset: 0; z-index: 6; }
-.ql-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 0 14px; }
-.ql-card { width: 100%; height: 70%; background: #1C1C1E; border-radius: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); display: flex; flex-direction: column; padding: 14px 16px 16px; gap: 12px; }
-.ql-head { display: flex; align-items: center; gap: 10px; }
-.ql-head h2 { flex: 1; min-width: 0; margin: 0; font-size: calc(21px * var(--ts)); line-height: 1.2; font-weight: 700; color: #fff; }
-.pv-x, .cs-x { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3A3A3C; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
-.pv-x svg, .cs-x svg { width: 16px; height: 16px; }
-.ql-seg { display: grid; grid-template-columns: 1fr 1fr; background: #2C2C2E; border-radius: 12px; padding: 3px; gap: 3px; }
-.ql-seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #E5E5EA; font-family: var(--font); font-size: calc(17px * var(--ts)); font-weight: 600; cursor: pointer; }
-.ql-seg button[aria-pressed="true"] { background: #636366; color: #fff; }
-.ql-pic { flex: 1; min-height: 0; position: relative; border-radius: 16px; background: #0B0B0B; overflow: hidden; cursor: default; }
-.ql-shot { position: absolute; top: 50%; left: 50%; width: 390px; height: 797px; transform-origin: center; border-radius: 40px; border: 6px solid #48484A; overflow: hidden; background: var(--black); pointer-events: none; }
-.ql-shot .pv-page { position: absolute; top: 0; left: 0; right: 0; bottom: 83px; overflow: hidden; }
-.ql-shot.simple .pv-page { bottom: 96px; }
-.ql-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #F2F2F7; color: #111; font-size: 16px; font-weight: 600; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
-.ql-btns { display: grid; gap: 10px; }
-.ql-btns button { min-height: 52px; border-radius: 14px; font-family: var(--font); font-size: calc(18px * var(--ts)); font-weight: 600; cursor: pointer; }
-.ql-use { border: 0; background: var(--green); color: #000; }
-.ql-keep { border: 2px solid #636366; background: transparent; color: #fff; }
+.cs-x { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3A3A3C; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
+.cs-x svg { width: 16px; height: 16px; }
 .sv2 .switch::before { content: ""; position: absolute; inset: -6px -4px; }
-.sv-sum { font-size: calc(17px * var(--ts)); line-height: 1.35; color: var(--ink); margin: -20px 16px 28px; }
+.sv2 > .foot { margin: -24px 16px 26px; font-size: calc(15px * var(--ts)); line-height: 1.35; }
+.sv-in { animation: svIn .35s ease-out; }
+@keyframes svIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pick { min-height: 44px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.donebtn { justify-self: end; margin-right: 8px; min-width: 56px; height: 44px; border: 0; background: transparent; color: var(--green); font: 600 calc(18px * var(--ts)) var(--font); cursor: pointer; padding: 0 8px; border-radius: 10px; }
+.favs .sbar { position: static; padding: 0 16px 22px; background: transparent; }
+.fv-row { display: flex; gap: 10px; overflow-x: auto; padding: 14px 14px 22px; scrollbar-width: none; }
+.fv-row::-webkit-scrollbar { display: none; }
+.fv-card { position: relative; flex: none; width: 74px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--row); border-radius: 14px; padding: 10px 6px 8px; }
+.fv-card .avw { width: 54px; height: 54px; border-radius: 12px; }
+.fv-n { font-size: calc(16px * var(--ts)); font-weight: 600; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-x { position: absolute; top: -12px; right: -12px; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.fv-x span { width: 28px; height: 28px; border-radius: 50%; background: #636366; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--black); }
+.fv-x svg { width: 12px; height: 12px; }
+.fv-empty { margin: 0; color: var(--ink-2); font-size: calc(17px * var(--ts)); padding: 10px 0; }
+.fc-list { padding: 0; }
+.fc-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; min-height: 68px; position: relative; }
+.fc-row + .fc-row::before { content: ""; position: absolute; top: 0; left: 74px; right: 0; height: 0.5px; background: var(--sep); }
+.fc-row .avw { width: 48px; height: 48px; flex: none; }
+.fc-main { flex: 1; min-width: 0; }
+.fc-n { font-size: calc(19px * var(--ts)); font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-r { font-size: calc(15px * var(--ts)); color: var(--ink-2); }
+.fc-btn { flex: none; min-width: 104px; height: 48px; border-radius: 12px; border: 2px solid #636366; background: transparent; color: var(--ink); font: 600 calc(17px * var(--ts)) var(--font); display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0 12px; }
+.fc-btn span { font-size: 1.15em; line-height: 1; }
+.fc-btn.on { background: var(--green); border-color: var(--green); color: #000; }
+.pick .mini { transition: border-color .2s; }
+.pick.on .mini { border-color: var(--green); }
+.pick-state { display: inline-flex; align-items: center; gap: 4px; font-size: calc(15px * var(--ts)); font-weight: 600; color: var(--ink-2); margin-top: -2px; }
+.pick.on .pick-state { color: var(--green); }
+.pick-state svg { width: 16px; height: 16px; }
 
 /* Standard Updates and Communities placeholders */
 .ph-l { display: block; height: 12px; border-radius: 6px; background: #2C2C2E; margin: 5px 0; }
@@ -498,6 +513,9 @@ button.mini-wrap:active { background: var(--row-press); }
 .ch-send { height: 56px; border-radius: 14px; border: 0; background: var(--green); color: #000; font-size: calc(20px * var(--ts)); font-weight: 800; display: flex; align-items: center; gap: 6px; padding: 0 18px; cursor: pointer; flex: none; }
 .ch-send svg { width: 24px; height: 24px; }
 .mact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lbtn.ra.playing { background: #0F2A1B; color: var(--green); }
+.lbtn.ra.playing svg path + path { animation: raWave 0.8s ease-in-out infinite; }
+@keyframes raWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 .mact .lbtn { margin-top: 0; flex: 1 1 0; justify-content: center; min-width: max-content; padding: 0 10px; white-space: nowrap; }
 .bub.me .lbtn { background: rgba(0,0,0,.28); }
 .bub.me .lbtn.on { background: #0F2A1B; }
@@ -512,6 +530,12 @@ button.mini-wrap:active { background: var(--row-press); }
 
 /* Do Not Disturb in chats (Version 2) */
 .sic { width: 1.15em; height: 1.15em; flex: none; }
+.ch-nrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ch-nrow .ch-name { flex: 0 1 auto; }
+.ch-sky { flex: none; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 10px 3px 6px; font-size: calc(17px * var(--ts)); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.ch-sky.day { background: #FFF8E7; color: #1E1E1E; }
+.ch-sky.night { background: #1B2440; color: #FFFFFF; }
+.ch-sky .sic { width: 1.3em; height: 1.3em; }
 .ch-head2 { flex: none; background: #161616; border-bottom: 0.5px solid #2C2C2E; padding: 6px 12px 10px 2px; display: flex; flex-direction: column; gap: 10px; }
 .ch-top { display: flex; align-items: center; gap: 8px; }
 .ch-top .avw { width: 52px; height: 52px; }
@@ -565,24 +589,30 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
 </style>
 
 <div class="meta">
-  <div class="seg" role="group" aria-label="Prototype version" id="ver">
-    <button type="button" data-ver="1" aria-pressed="false">Version 1</button>
-    <button type="button" data-ver="2" aria-pressed="true">Version 2</button>
+  <div class="meta-row">
+    <div class="seg" role="group" aria-label="Prototype version" id="ver">
+      <button type="button" data-ver="1" aria-pressed="false">Version 1</button>
+      <button type="button" data-ver="2" aria-pressed="true">Version 2</button>
+    </div>
+    <div class="seg" role="group" aria-label="Standard or with Simple View">
+      <button type="button" id="v-before" aria-pressed="false">Standard WhatsApp</button>
+      <button type="button" id="v-after" aria-pressed="true">With Simple View</button>
+    </div>
+    <div class="seg" role="group" aria-label="Voice button word" id="stw">
+      <button type="button" data-stw="show" aria-pressed="true">Show text</button>
+      <button type="button" data-stw="convert" aria-pressed="false">Convert to text</button>
+    </div>
+    <button type="button" class="plain" id="restart">Start over</button>
   </div>
-  <div class="seg" role="group" aria-label="Before or after">
-    <button type="button" id="v-before" aria-pressed="false">Before</button>
-    <button type="button" id="v-after" aria-pressed="true">After</button>
-  </div>
-  <div class="seg" role="group" aria-label="Jump to screen" id="jump">
-    <button type="button" data-go="A">A</button>
-    <button type="button" data-go="B">B</button>
-    <button type="button" data-go="C">C</button>
+  <div class="meta-row seg" role="group" aria-label="Jump to screen" id="jump">
+    <button type="button" data-go="A">A · Settings</button>
+    <button type="button" data-go="B">B · Simple View page</button>
+    <button type="button" data-go="C">C · Settings in Simple View</button>
     <button type="button" data-go="D">D · Calls</button>
     <button type="button" data-go="F">F · Ringing</button>
     <button type="button" data-go="G">G · In call</button>
     <button type="button" data-go="H">H · Chat</button>
   </div>
-  <button type="button" class="plain" id="restart">Start over</button>
 </div>
 <div class="where" id="where" aria-live="polite"></div>
 <div class="stage">
@@ -596,7 +626,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     <div class="peek" id="peek" aria-hidden="true" hidden></div>
     <div class="sheet" id="sheet" hidden></div>
     <div id="chat" hidden></div>
-    <div id="pview" class="pv" hidden></div>
     <div id="call" hidden></div>
     <div id="modal"></div>
     <div class="sharebar" id="sharebar" role="status" hidden></div>
@@ -751,17 +780,24 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     { id: 'patel', name: 'Dr. Patel', rel: 'Doctor', she: 'they', last: 'Your next check-up is on the 4th.', when: 'Yesterday' }
   ];
   const PEOPLE = Object.fromEntries([...FAV, ...RECENT].map((p) => [p.id, p]));
+  // Version 2: favorites can be changed (up to 6). Version 1 keeps the fixed list.
+  const FAV_MAX = 6, FAV_START = ['mary', 'james', 'emma', 'sister'];
+  const favList = () => (V2() ? st.favs.map((id) => PEOPLE[id]) : FAV);
+  const otherList = () => (V2() ? [...FAV, ...RECENT].filter((p) => !st.favs.includes(p.id)) : RECENT);
+  const ALL_SORTED = [...FAV, ...RECENT].slice().sort((a, b) => a.name.localeCompare(b.name));
   // Small sun / moon icons for status lines (same art as the Calls cards)
   const skyIcon = (p) => (p.part === 'Night' ? I.moon : I.sun).replace('class="fsky"', 'class="sic"');
 
   /* ---------- State ---------- */
+  // Voice button word for testing: "Show text" (default) or "Convert to text" (?w=convert or #test-convert)
+  const TEST_STW = /[?&]w=convert(&|$)/.test(location.search) || location.hash === '#test-convert' ? 'convert' : 'show';
   const st = {
     before: false, simple: false, tab: 'you', sheet: ['root'], svName: 'Simple View',
     tabs: { updates: false, communities: false },
     call: null, phase: null, sharing: false, shareConfirm: false, dnd: null,
     promoSeen: false, readSteps: true,
     // Version 2 additions
-    ver: 2, ts: 2, pv: null, fwd: null, callMin: false, miniPos: null
+    ver: 2, stw: TEST_STW, favs: [...FAV_START], ts: 2, fwd: null, callMin: false, miniPos: null
   };
   const ui = { searching: false, query: '', listening: false, heard: null };
   const cs = {};
@@ -774,7 +810,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   const TS_NAME = ['Smallest', 'Small', 'Medium', 'Large', 'Largest'];
   // Test mode: ?test=1 (local file or server) or #test (artifact links only pass a plain #name).
   // Version 2 by default; ?test=1&v=1 or #test-v1 shows Version 1.
-  const TEST = /[?&]test=1(&|$)/.test(location.search) || /^#test(-v[12])?$/.test(location.hash);
+  const TEST = /[?&]test=1(&|$)/.test(location.search) || /^#test(-v[12]|-convert)?$/.test(location.hash);
   const TEST_VER = /[?&]v=1(&|$)/.test(location.search) || location.hash === '#test-v1' ? 1 : 2;
   const N = () => st.svName;
   const NS = () => st.svName.split(' ')[0];
@@ -842,7 +878,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       <div class="body big-rows">
         <div class="group">
           ${row({ icon: aa, title: N(), val: 'On', valOn: true, act: 'open-sv', label: `${N()}: On` })}
-          ${row({ icon: I.heart, title: 'My favorite people' })}
+          ${row(V2() ? { icon: I.heart, title: 'My favorite people', act: 'open-favs' } : { icon: I.heart, title: 'My favorite people' })}
           ${row({ icon: I.notif, title: 'Notifications' })}
           ${row({ icon: I.lock, title: 'Privacy' })}
           ${row({ icon: I.help, title: 'Help' })}
@@ -857,7 +893,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     return `<div class="mini" aria-hidden="true"><span class="m-h" style="font-size:12px">Chats</span><span class="m-line" style="height:9px;width:100%;background:#2A2B2B;border-radius:4px"></span>${rows}</div>`;
   }
   function miniSimple() {
-    const cards = FAV.slice(0, 4).map((p) => `<div class="m-card">${avatar(p.id)}<span><span class="m-name">${p.name}</span><span class="m-btn"></span></span></div>`).join('');
+    const cards = favList().slice(0, 4).map((p) => `<div class="m-card">${avatar(p.id)}<span><span class="m-name">${p.name}</span><span class="m-btn"></span></span></div>`).join('');
     return `<div class="mini" aria-hidden="true"><span class="m-h" style="font-size:15px;line-height:1.1">Calls</span>${cards}</div>`;
   }
 
@@ -897,26 +933,31 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       </div>`;
   }
 
-  // Version 2. Off: preview pictures → what changes → switch → footnote → ask family.
-  // On: switch → one summary line → text size → my favorite people → footnote.
+  // Version 2: the switch always sits first, with the footnote under it, so turning it on or off
+  // never moves it. Off: a picture of Simple Calls → what changes → ask family. On: text size → favorites.
+  let svAnim = false;
   function svPage2() {
-    const card = (key, mini, cap) => `<button class="mini-wrap" data-act="pv-${key}" aria-label="Preview of ${key === 'simple' ? N() : 'Standard view'}">
-        ${mini}<span class="mini-cap ${(key === 'simple') === st.simple ? 'sel' : ''}">${cap}</span><span class="mini-tap" aria-hidden="true">Tap to see</span>
-      </button>`;
-    const sw = `<div class="group">
+    const anim = svAnim ? ' sv-in' : ''; svAnim = false;
+    const nav = `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>`;
+    const top = `<div class="group">
           <div class="row" style="padding-left:16px;cursor:default">
             <label class="lbl" for="sv-switch" style="cursor:pointer">${N()}</label>
             <button class="switch lg" id="sv-switch" role="switch" aria-checked="${st.simple}" data-act="toggle-sv" aria-label="${N()}"></button>
           </div>
+        </div>
+        <p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
+    // Always: what changes. When on, text size, tabs to show and favorite people follow.
+    const changes = `<p class="sec-h">What changes in ${N()}</p>
+        <div class="group feat">
+          ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
+          ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
+          ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
         </div>`;
-    const foot = `<p class="foot">You can turn this off anytime. Nothing is deleted.</p>`;
-    const nav = `<div class="nav"><button class="backbtn" data-act="sheet-back" aria-label="Back">${I.back}</button><h1>${N()}</h1><span></span></div>`;
-    if (st.simple) {
-      return `${nav}
-      <div class="body sv2">
-        ${sw}
-        <p class="sv-sum">${N()} is on: bigger text, your favorite people as photo cards, and help when you ask.</p>
-        <label class="sec-h" for="ts" style="display:block">Text size</label>
+    const tabSw = (key, label) => `<div class="swrow">
+        <span class="lbl">${label}</span>
+        <button class="switch lg" role="switch" aria-checked="${st.tabs[key]}" aria-label="Show ${label} tab" data-act="tabshow-${key}"></button>
+      </div>`;
+    const onExtra = st.simple ? `<label class="sec-h" for="ts" style="display:block">Text size</label>
         <div class="group ts">
           <p class="ts-sample">Hello Mumma, how are you?</p>
           <div class="ts-row">
@@ -927,76 +968,75 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
           <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ts-name" id="ts-name" aria-hidden="true">${TS_NAME[st.ts]}</div>
         </div>
-        <div class="group">${row({ icon: I.heart, title: 'My favorite people' })}</div>
-        ${foot}
-        <button class="nametest" data-act="name-test">Name test</button>
-      </div>`;
-    }
+        <p class="sec-h">Tabs to show</p>
+        <div class="group">${tabSw('updates', 'Updates')}${tabSw('communities', 'Communities')}</div>
+        <div class="group">${row({ icon: I.heart, title: 'My favorite people', val: `${st.favs.length}`, act: 'open-favs', label: `My favorite people, ${st.favs.length} people` })}</div>` : '';
+    const more = changes + (onExtra ? `<div class="${anim.trim()}">${onExtra}</div>` : '');
+    // Side-by-side pictures; tapping one chooses that view
+    const pick = (key, mini, cap) => {
+      const on = (key === 'simple') === st.simple;
+      return `<button class="mini-wrap pick ${on ? 'on' : ''}" data-act="pick-${key}" aria-pressed="${on}" aria-label="${cap}${on ? ', on now' : ', tap to use'}">
+          ${mini}<span class="mini-cap ${on ? 'sel' : ''}">${cap}</span><span class="pick-state">${on ? `${I.check}On now` : 'Tap to use'}</span>
+        </button>`;
+    };
+    const compare = `<p class="sec-h">Choose how it looks</p>
+        <div class="group tight preview">
+          ${pick('standard', miniStandard(), 'Standard')}
+          ${pick('simple', miniSimple(), N())}
+        </div>`;
     return `${nav}
       <div class="body sv2">
-        <div class="group tight preview">
-          ${card('standard', miniStandard(), 'Standard')}
-          ${card('simple', miniSimple(), NS())}
-        </div>
-        <p class="sec-h">What changes in ${N()}</p>
-        <div class="group feat">
-          ${row({ icon: I.text, title: 'Bigger text and buttons', chev: false })}
-          ${row({ icon: I.people, title: 'Your favorite people as photo cards', chev: false })}
-          ${row({ icon: I.ear, title: 'Help when you ask. Nothing listens until you tap.', chev: false })}
-        </div>
-        ${sw}
-        ${foot}
-        <button class="link" data-act="ask-family">Ask family to help set this up</button>
+        ${top}
+        ${compare}
+        <div class="sv-more">${more}</div>
         <button class="nametest" data-act="name-test">Name test</button>
       </div>`;
   }
 
-  // Full-size preview of a layout (Chats or Calls), opened from the preview cards
-  function withLayout(simple, tab, fn) {
-    const keep = { simple: st.simple, before: st.before, sheet: st.sheet, tab: st.tab, promoSeen: st.promoSeen }, keepUi = { ...ui };
-    Object.assign(st, { simple, before: false, sheet: null, tab, promoSeen: true });
-    Object.assign(ui, { searching: false, listening: false, heard: null });
-    try { return fn(); } finally { Object.assign(st, keep); Object.assign(ui, keepUi); }
+  // Version 2: My favorite people (up to 6)
+  function favRowHtml() {
+    const list = favList();
+    if (!list.length) return `<p class="fv-empty">No favorites yet. Add people from the list below.</p>`;
+    return list.map((p) => `<div class="fv-card">${avatar(p.id)}<span class="fv-n">${p.name}</span>
+        <button class="fv-x" data-act="favrm-${p.id}" aria-label="Remove ${p.name} from favorites"><span>${I.x}</span></button>
+      </div>`).join('');
   }
-  // Quick Look: a picture of the layout in a card over the blurred settings page
-  function pviewHtml() {
-    const simple = st.pv.mode === 'simple';
-    const { page, bar } = withLayout(simple, 'calls', () => ({ page: tabHtml(), bar: tabbar() }));
-    const seg = (k, l) => `<button data-act="pv-${k}" aria-pressed="${st.pv.mode === k}">${l}</button>`;
-    return `<div class="ql-scrim" data-act="pv-scrim">
-        <div class="ql-card" role="dialog" aria-modal="true" aria-labelledby="ql-t">
-          <div class="ql-head">
-            <h2 id="ql-t">Preview of ${simple ? N() : 'Standard view'}</h2>
-            <button class="pv-x" data-act="pv-close" aria-label="Close">${I.x}</button>
-          </div>
-          <div class="ql-seg" role="group" aria-label="Which preview">${seg('standard', 'Standard')}${seg('simple', 'Simple')}</div>
-          <div class="ql-pic" data-act="pv-pic" role="img" aria-label="Picture of the ${simple ? N() : 'Standard'} Calls screen">
-            <div class="ql-shot ${simple ? 'simple' : ''}" aria-hidden="true" inert><div class="pv-page">${page}</div>${bar}</div>
-            <div class="ql-note" id="ql-note" role="status" hidden>This is only a preview</div>
-          </div>
-          <div class="ql-btns">
-            <button class="ql-use" data-act="pv-use">Use ${N()}</button>
-            <button class="ql-keep" data-act="pv-close">Keep Standard view</button>
-          </div>
-        </div>
+  function favContactsHtml() {
+    const q = ui.query.trim().toLowerCase();
+    const list = ALL_SORTED.filter((p) => !q || [p.name, p.rel, p.city || ''].some((x) => x.toLowerCase().includes(q)));
+    if (!list.length) return `<p class="empty">No one called “${esc(ui.query)}”. Check the spelling, or tap Cancel and use Speak.</p>`;
+    return list.map((p) => {
+      const on = st.favs.includes(p.id);
+      return `<div class="fc-row">${avatar(p.id, 'circle')}
+          <div class="fc-main"><div class="fc-n">${p.name}</div><div class="fc-r">${p.rel}</div></div>
+          <button class="fc-btn ${on ? 'on' : ''}" data-act="favtg-${p.id}" aria-pressed="${on}" aria-label="${on ? `${p.name} is a favorite. Tap to remove` : `Add ${p.name} to favorites`}"><span aria-hidden="true">${on ? '★' : '☆'}</span>${on ? 'Added' : 'Add'}</button>
+        </div>`;
+    }).join('');
+  }
+  function favsPage() {
+    return `<div class="nav"><button class="backbtn" data-act="favs-done" aria-label="Back">${I.back}</button><h1>My favorite people</h1><button class="donebtn" data-act="favs-done">Done</button></div>
+      <div class="body favs">
+        <p class="sec-h" id="fv-h">Your favorites (${st.favs.length} of ${FAV_MAX})</p>
+        <div class="fv-row" id="fvrow" role="list" aria-labelledby="fv-h">${favRowHtml()}</div>
+        ${searchBar()}
+        <p class="sec-h">All contacts</p>
+        <div class="group fc-list" id="favcontacts">${favContactsHtml()}</div>
+        <p class="sr" id="fv-live" aria-live="polite"></p>
       </div>`;
   }
-  function renderPview() {
-    const $pv = $('pview');
-    if (!st.pv) { $pv.hidden = true; $pv.innerHTML = ''; return; }
-    $pv.hidden = false;
-    $pv.style.setProperty('--ts', st.pv.mode === 'simple' ? TS[st.ts] : 1);
-    $pv.innerHTML = pviewHtml();
-    // Fit the whole phone screen into the picture area
-    const pic = $pv.querySelector('.ql-pic'), shot = $pv.querySelector('.ql-shot');
-    const k = Math.min((pic.clientHeight - 8) / 797, (pic.clientWidth - 8) / 390);
-    shot.style.transform = `translate(-50%, -50%) scale(${k})`;
+  function updateFavs(msg) {
+    const r = $('fvrow'), c = $('favcontacts'), h = $('fv-h'), l = $('fv-live');
+    if (r) r.innerHTML = favRowHtml();
+    if (c) c.innerHTML = favContactsHtml();
+    if (h) h.textContent = `Your favorites (${st.favs.length} of ${FAV_MAX})`;
+    if (l && msg) l.textContent = msg;
   }
 
   function sheetHtml() {
     let top = st.sheet[st.sheet.length - 1];
     if (st.before && top === 'sv') top = 'root';
     if (top === 'sv') return V2() ? svPage2() : svPage();
+    if (top === 'favs' && V2()) return favsPage();
     if (top === 'full') return fullSettings(!st.before, true);
     return eff() ? simpleSettings() : fullSettings(!st.before, false);
   }
@@ -1093,13 +1133,19 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         <div class="s-main"><div class="b-name2">${p.name}${dndIcons(p)}</div><div class="b-msg">${esc(p.last)}</div></div>
         <span class="b-time">${p.when}</span></button>`;
     return searchBar() + `<h1 class="d-title">Chats</h1>
-      <div class="sec-s">Your people</div>${FAV.map(r).join('')}
-      <div class="sec-s" style="margin-top:18px">Others</div>${RECENT.map(r).join('')}<div style="height:16px"></div>`;
+      <div class="sec-s">Your people</div>${favList().map(r).join('')}
+      <div class="sec-s" style="margin-top:18px">Others</div>${otherList().map(r).join('')}<div style="height:16px"></div>`;
   }
   function simpleCalls() {
     if (ui.searching) return searchBar() + `<div id="results">${results(ui.query)}</div>`;
-    const cards = FAV.map((p) => {
+    const cards = favList().map((p) => {
       const night = p.part === 'Night';
+      if (!p.time) return `<article class="fcard day" aria-label="${p.name}, ${p.rel}">
+          ${avatar(p.id)}
+          <div class="fname">${p.name}</div>
+          <div class="frel">${p.rel}</div>
+          ${callBtns(p)}
+        </article>`;
       return `<article class="fcard ${night ? 'night' : 'day'} ${p.dnd ? 'dnd' : ''}" aria-label="${p.name}, ${p.rel}, ${p.city}. ${p.time}, ${p.part} for them.${p.dnd ? ' Do Not Disturb is on.' : ''}">
           ${p.dnd ? `<span class="fbadge">${I.bellOff}Do Not Disturb</span>` : ''}
           ${avatar(p.id)}${night ? I.moon : I.sun}
@@ -1114,7 +1160,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         <button class="gbtn" data-act="call-${p.id}" aria-label="Call ${p.name}">${I.call}Call</button>
       </div>`).join('');
     return searchBar() + `<h1 class="d-title">Who would you like to call?</h1>
-      <div class="fav">${cards}</div>
+      ${cards ? `<div class="fav">${cards}</div>` : `<p class="empty">No favorite people yet. Add them in Settings, ${N()}, My favorite people.</p>`}
       <h2 class="d-h">Recent</h2>${recent}<div style="height:16px"></div>`;
   }
   function simpleUpdates() {
@@ -1137,7 +1183,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   function tabHtml() {
     const t = st.tab === 'you' ? 'chats' : st.tab;
     if (V2() && !eff() && (t === 'updates' || t === 'communities')) return stdPlaceholder(TABNAME[t]);
-    if (V2() && eff() && (t === 'updates' || t === 'communities')) return simpleChats();
+    if (V2() && eff() && (t === 'updates' || t === 'communities') && !st.tabs[t]) return simpleChats();
     if (eff()) return ({ chats: simpleChats, calls: simpleCalls, updates: simpleUpdates, communities: simpleCommunities })[t]();
     return ({ chats: stdChats, calls: stdCalls, updates: stdUpdates, communities: stdCommunities })[t]();
   }
@@ -1148,8 +1194,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const tb = (key, icon, label) => `<button class="tab ${you === key ? 'sel' : ''}" data-act="tab-${key}" ${you === key ? 'aria-current="page"' : ''}>${icon}${label}</button>`;
     if (eff()) {
       const list = [['chats', I.chats, 'Chats'], ['calls', I.phone, 'Calls']];
-      if (st.tabs.updates && !V2()) list.push(['updates', I.updates, 'Updates']);
-      if (st.tabs.communities && !V2()) list.push(['communities', I.comm, 'Communities']);
+      if (st.tabs.updates) list.push(['updates', I.updates, 'Updates']);
+      if (st.tabs.communities) list.push(['communities', I.comm, 'Communities']);
       list.push(['you', youAv, 'You']);
       return `<nav class="tabbar big n${list.length}" style="grid-template-columns:repeat(${list.length},1fr)" aria-label="Tabs">${list.map((x) => tb(...x)).join('')}</nav>`;
     }
@@ -1449,7 +1495,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   const xIcon = () => I.x.replace('<svg', '<svg style="width:16px;height:16px"');
   function fwdCards(q) {
     const s = q.trim().toLowerCase();
-    const pool = s ? [...FAV, ...RECENT].filter((p) => [p.name, p.rel, p.city || ''].some((x) => x.toLowerCase().includes(s))) : FAV;
+    const pool = s ? [...FAV, ...RECENT].filter((p) => [p.name, p.rel, p.city || ''].some((x) => x.toLowerCase().includes(s))) : favList();
     const list = pool.filter((p) => p.id !== st.chat);
     if (!list.length) return `<p class="empty">No one called “${esc(q)}”. Check the spelling.</p>`;
     return list.map((p) => `<button class="pcard" data-act="fwdto-${p.id}" aria-label="Forward to ${p.name}, ${p.rel}">${avatar(p.id)}<span class="pc-n">${p.name}</span><span class="pc-r">${p.rel}</span></button>`).join('');
@@ -1574,7 +1620,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     return THREADS[id];
   }
   const wave = (seed, n = 26) => Array.from({ length: n }, (_, i) => `<i style="height:${6 + ((i * 7 + seed * 5) % 19)}px"></i>`).join('');
-  const chatUI = { rec: null };
+  const chatUI = { rec: null, shown: {} };
+  const stwLabel = () => (st.stw === 'convert' ? 'Convert to text' : 'Show text');
 
   function simpleChat() {
     const id = st.chat, p = PEOPLE[id];
@@ -1584,8 +1631,18 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         ? `<div class="voice"><button class="vplay" data-act="play-${i}" aria-label="Play voice message, ${m.len} long">${play}</button><span class="wave" aria-hidden="true">${wave(i)}</span><span class="vlen">${m.len}</span></div><div class="vtext">${esc(m.text || 'Voice message')}</div>`
         : esc(m.text);
       if (V2()) {
-        const acts = `<div class="mact">${listen(i)}<button class="lbtn" data-act="fwd-${i}">${I.fwd}<span>Forward</span></button></div>`;
-        return `<div class="bub ${m.from} has-acts">${m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : ''}${body}<time>${tf(m.time)}</time>${acts}</div>`;
+        // Voice: only the voice, with a "Show text" button. Text: only the text, with "Read aloud".
+        const fwdB = `<button class="lbtn" data-act="fwd-${i}">${I.fwd}<span>Forward</span></button>`;
+        const tag = m.fwd ? '<small style="display:block;color:#A1A1A6;font-size:15px;margin-bottom:4px">Forwarded</small>' : '';
+        if (m.voice) {
+          const open = !!chatUI.shown[`${id}:${i}`], has = !!m.text;
+          const vbody = `<div class="voice"><button class="vplay" data-act="play-${i}" aria-label="Play voice message, ${m.len} long">${play}</button><span class="wave" aria-hidden="true">${wave(i)}</span><span class="vlen">${m.len}</span></div>`;
+          const words = has ? `<div class="vtext" id="vt-${i}" ${open ? '' : 'hidden'}>${esc(m.text)}</div>` : '';
+          const tbtn = has ? `<button class="lbtn" data-act="vtx-${i}" aria-expanded="${open}" aria-controls="vt-${i}">${I.text}<span>${open ? 'Hide text' : stwLabel()}</span></button>` : '';
+          return `<div class="bub ${m.from} has-acts">${tag}${vbody}${words}<time>${tf(m.time)}</time><div class="mact">${tbtn}${fwdB}</div></div>`;
+        }
+        const ra = `<button class="lbtn ra" data-act="ra-${i}">${I.speaker}<span>Read aloud</span></button>`;
+        return `<div class="bub ${m.from} has-acts">${tag}${esc(m.text)}<time>${tf(m.time)}</time><div class="mact">${ra}${fwdB}</div></div>`;
       }
       return `<div class="bub ${m.from}">${body}<time>${m.time}</time>${m.from === 'them' ? listen(i) : ''}</div>`;
     }).join('');
@@ -1599,14 +1656,16 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
         <button class="ch-btn" data-act="video-${id}" aria-label="Video call ${p.name}">${I.video}Video</button>`;
     if (V2()) {
       // Same time and Do Not Disturb info as the Calls cards
-      const status = p.time ? `<div class="ch-st">${skyIcon(p)}<span>${p.time} · ${p.part}</span></div>` : '';
+      // Same day/night signal as the Calls card: sun or moon + local time, no place name
+      const night = p.part === 'Night';
+      const sky = p.time ? `<span class="ch-sky ${night ? 'night' : 'day'}" aria-label="${p.time}, ${night ? 'night' : 'day'} for ${pron(p).o}">${skyIcon(p)}${p.time}</span>` : '';
       const dnd = p.dnd ? `<div class="ch-st dnd">${I.bellOff.replace('<svg', '<svg class="sic bell"')}<span>Do Not Disturb on</span></div>` : '';
       const note = p.dnd ? dndNote(p) : '';
       return `<div class="ch-head2">
           <div class="ch-top">
             <button class="ch-back" data-act="chat-back" aria-label="Back to Chats">${I.back}</button>
             ${avatar(id, 'circle')}
-            <div class="ch-who"><span class="ch-name">${p.name}</span>${status}${dnd}</div>
+            <div class="ch-who"><div class="ch-nrow"><span class="ch-name">${p.name}</span>${sky}</div>${dnd}</div>
           </div>
           ${callBtns ? `<div class="ch-calls">${callBtns}</div>` : ''}
         </div>${note}
@@ -1706,7 +1765,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       }, 5000);
     }
   }
-  function closeChat() { stopRec(); chatUI.rec = null; st.chat = null; chatUI.dnd = null; clearTimeout(T.dnd); }
+  function closeChat() { stopRec(); chatUI.rec = null; chatUI.shown = {}; st.chat = null; chatUI.dnd = null; clearTimeout(T.dnd); }
 
   /* ---------- Render ---------- */
   function applyTs() {
@@ -1717,10 +1776,9 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   }
   function render() {
     const simple = eff();
-    if (!V2()) { st.callMin = false; st.pv = null; st.fwd = null; }
-    if (V2() && simple && (st.tab === 'updates' || st.tab === 'communities')) st.tab = 'chats';
+    if (!V2()) { st.callMin = false; st.fwd = null; }
+    if (V2() && simple && (st.tab === 'updates' || st.tab === 'communities') && !st.tabs[st.tab]) st.tab = 'chats';
     if (st.callMin && !(st.call && simple)) st.callMin = false;
-    if (st.pv && !(st.sheet && st.sheet[st.sheet.length - 1] === 'sv' && !st.before)) st.pv = null;
     if (!st.chat) st.fwd = null;
     applyTs();
     const full = st.call && !st.callMin;
@@ -1732,7 +1790,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (full) {
       $call.hidden = false;
       $sheet.hidden = true; $peek.hidden = true; $page.hidden = true; $tab.innerHTML = '';
-      renderPview();
       renderCall();
     } else {
       if (st.call) { $call.hidden = false; renderMini(); }
@@ -1745,19 +1802,18 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       if (!eff() && chatUI.rec) { stopRec(); chatUI.rec = null; }
       renderChat();
       if (st.chat) $tab.innerHTML = '';
-      renderPview();
       $modal.innerHTML = modalHtml();
     }
     meta();
   }
 
   function currentKey() {
-    if (st.pv) return null;
     if (st.call && !st.callMin) return eff() ? (st.phase === 'ringing' ? 'F' : 'G') : null;
     if (st.chat) return eff() ? 'H' : null;
     if (st.sheet) {
       const top = st.sheet[st.sheet.length - 1];
       if (top === 'sv' && !st.before) return 'B';
+      if (top === 'favs') return null;
       if (top === 'full') return null;
       return eff() ? 'C' : st.before ? null : 'A';
     }
@@ -1769,12 +1825,11 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const k = currentKey();
     const L = { A: 'Screen A · Settings', B: `Screen B · ${N()} page`, C: `Screen C · Settings in ${N()}`, D: `Screen D · Calls in ${N()}`, F: `Screen F · Ringing in ${N()}`, G: `Screen G · In call in ${N()}`, H: `Screen H · Chat in ${N()}` };
     const vp = `Version ${st.ver} · `;
-    if (st.pv) return `${vp}Screen B · Quick Look preview: ${st.pv.mode === 'simple' ? N() : 'Standard view'}`;
     if (k) return vp + L[k] + (st.callMin ? ' · call in small window' : '');
     const pre = vp + (st.before ? 'Before' : eff() ? N() : 'Standard');
     if (st.call && !st.callMin) return `${pre} · ${st.phase === 'ringing' ? 'ringing' : 'in call'}`;
     if (st.chat) return `${pre} · chat`;
-    if (st.sheet) return `${pre} · ${st.sheet[st.sheet.length - 1] === 'full' ? 'More settings' : 'Settings'}`;
+    if (st.sheet) { const t = st.sheet[st.sheet.length - 1]; return `${pre} · ${t === 'full' ? 'More settings' : t === 'favs' ? 'My favorite people' : 'Settings'}`; }
     return `${pre} · ${TABNAME[st.tab]}`;
   }
   function meta() {
@@ -1784,6 +1839,8 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     $('v-after').setAttribute('aria-pressed', !st.before);
     document.querySelectorAll('#jump button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k));
     document.querySelectorAll('#ver button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.ver === st.ver));
+    document.querySelectorAll('#stw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.stw === st.stw));
+    $('stw').style.display = V2() ? '' : 'none';
     if (!TEST) try { const v = st.ver === 1 ? 'v1' : ''; const h = k ? `#${v ? v + '-' : ''}screen-${k.toLowerCase()}` : (v ? '#v1' : ''); if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch (e) {}
   }
 
@@ -1791,7 +1848,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
 
   function jump(to) {
     clearCall(); resetSearch(); closeChat();
-    st.callMin = false; st.pv = null; st.fwd = null;
+    st.callMin = false; st.fwd = null;
     st.before = false; st.dnd = null; st.shareConfirm = false; $toast.classList.add('hide');
     if (to === 'A') { st.simple = false; st.call = null; st.sheet = ['root']; st.tab = 'you'; }
     if (to === 'B') { st.call = null; st.sheet = ['root', 'sv']; st.tab = 'you'; }
@@ -1814,24 +1871,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     const a = el.dataset.act;
     if (a === 'noop') return;
     if (a === 'sheet-scrim') { if (e.target === el) { cs.sheet = null; renderCall(); } return; }
-
-    // Version 2: Quick Look preview (a picture; only its ✕, switch and two buttons work)
-    if (el.closest('#pview')) {
-      const back = () => { const k = st.pv.mode; st.pv = null; render(); const b = $sheet.querySelector(`[data-act="pv-${k}"]`) || $('sv-switch'); if (b) b.focus(); };
-      if (a === 'pv-close' || (a === 'pv-scrim' && e.target === el)) return back();
-      if (a === 'pv-standard' || a === 'pv-simple') { st.pv.mode = a.slice(3); renderPview(); meta(); const b = $('pview').querySelector(`[data-act="${a}"]`); if (b) b.focus(); return; }
-      if (a === 'pv-use') {
-        st.pv = null; st.simple = true; render();
-        const sw = $('sv-switch'); if (sw) sw.focus();
-        return toast(`${N()} is on. You can switch back here anytime.`, true);
-      }
-      if (a === 'pv-pic') {
-        const n = $('ql-note'); if (!n) return;
-        n.hidden = false; clearTimeout(T.qln); T.qln = setTimeout(() => { const m = $('ql-note'); if (m) m.hidden = true; }, 2000);
-      }
-      return;
-    }
-    if (a === 'pv-standard' || a === 'pv-simple') { st.pv = { mode: a.slice(3) }; render(); const x = document.querySelector('.pv-x'); if (x) x.focus(); return; }
 
     // Version 2: forward a message
     if (a.startsWith('fwd-') && /^fwd-\d+$/.test(a)) { st.fwd = +a.slice(4); $modal.innerHTML = modalHtml(); const x = $modal.querySelector('.cs-x'); if (x) x.focus({ preventScroll: true }); return; }
@@ -1876,13 +1915,39 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'sheet-back') { st.sheet = st.sheet.length > 1 ? st.sheet.slice(0, -1) : ['root']; return render(); }
     if (a === 'open-sv') { st.sheet = ['root', 'sv']; return render(); }
     if (a === 'open-full') { st.sheet = ['root', 'full']; return render(); }
-    if (a === 'toggle-sv') {
-      st.simple = !st.simple;
+    // Version 2: My favorite people
+    if (a === 'open-favs') { resetSearch(); st.sheet = [...st.sheet, 'favs']; render(); const b = $sheet.querySelector('.backbtn'); if (b) b.focus(); return; }
+    if (a === 'favs-done') {
+      resetSearch(); st.sheet = st.sheet.slice(0, -1); render();
+      const b = $sheet.querySelector('[data-act="open-favs"]'); if (b) b.focus(); return;
+    }
+    if (a.startsWith('favrm-') || a.startsWith('favtg-')) {
+      const id = a.slice(6), p = PEOPLE[id], has = st.favs.includes(id);
+      if (has) { st.favs = st.favs.filter((x) => x !== id); updateFavs(`${p.name} removed from favorites.`); }
+      else if (a.startsWith('favtg-')) {
+        if (st.favs.length >= FAV_MAX) { toast(`You can have up to ${FAV_MAX} favorite people. Remove one to add someone new.`, false); return; }
+        st.favs = [...st.favs, id]; updateFavs(`${p.name} added to favorites.`);
+      }
+      // Keep focus on the same person's button after the list redraws
+      const nb = $sheet.querySelector(`[data-act="favtg-${id}"]`) && a.startsWith('favtg-') ? $sheet.querySelector(`[data-act="favtg-${id}"]`) : ($sheet.querySelector('.fv-x') || $sheet.querySelector(`[data-act="favtg-${id}"]`));
+      if (nb) nb.focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'pick-standard' || a === 'pick-simple') { if ((a === 'pick-simple') === st.simple) return; }
+    if (a === 'toggle-sv' || a === 'pick-standard' || a === 'pick-simple') {
+      st.simple = !st.simple; svAnim = V2();
       const body = $sheet.querySelector('.body'), y = body ? body.scrollTop : 0;
       render();
-      const nb = $sheet.querySelector('.body'); if (nb) nb.scrollTop = y;
-      const sw = $('sv-switch'); if (sw) sw.focus();
-      toast(st.simple ? `${N()} is on. You can switch back here anytime.` : `${N()} is off. All tabs are back.`, st.simple);
+      const nb = $sheet.querySelector('.body');
+      if (nb) {
+        // Version 2: if the page got shorter, add space at the bottom so the switch and pictures stay put
+        const short = y - (nb.scrollHeight - nb.clientHeight);
+        if (V2() && short > 0) nb.style.paddingBottom = `${parseFloat(getComputedStyle(nb).paddingBottom) + short}px`;
+        nb.scrollTop = y;
+      }
+      const sw = a === 'toggle-sv' ? $('sv-switch') : $sheet.querySelector(`[data-act="${a}"]`); if (sw) sw.focus(V2() ? { preventScroll: true } : undefined);
+      if (V2()) toast(st.simple ? `${N()} is on. You can switch back anytime.` : 'Standard view is on. You can switch back anytime.', st.simple);
+      else toast(st.simple ? `${N()} is on. You can switch back here anytime.` : `${N()} is off. All tabs are back.`, st.simple);
       return;
     }
     if (a.startsWith('tabshow-')) {
@@ -1927,6 +1992,20 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (a === 'dnd-open') { if (chatUI.dnd) { chatUI.dnd.min = false; chatUI.dnd.user = true; } setDndNote(); const n = $('dndnote'); if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } return; }
     if (a.startsWith('openchat-')) { resetSearch(); st.chat = a.slice(9); return render(); }
     if (a === 'chat-back') { closeChat(); return render(); }
+    if (/^vtx-\d+$/.test(a)) {
+      const i = +a.slice(4), k = `${st.chat}:${i}`, open = !chatUI.shown[k];
+      chatUI.shown[k] = open;
+      const w = $(`vt-${i}`); if (w) w.hidden = !open;
+      el.setAttribute('aria-expanded', open); el.querySelector('span').textContent = open ? 'Hide text' : stwLabel();
+      return;
+    }
+    if (/^ra-\d+$/.test(a)) {
+      const m = thread(st.chat)[+a.slice(3)]; if (!m || el.classList.contains('playing')) return;
+      el.classList.add('playing'); el.setAttribute('aria-label', 'Reading aloud');
+      say(m.text);
+      setTimeout(() => { el.classList.remove('playing'); el.removeAttribute('aria-label'); }, 3000);
+      return;
+    }
     if (a.startsWith('listen-')) {
       const m = thread(st.chat)[+a.slice(7)]; if (!m || el.classList.contains('on')) return;
       el.classList.add('on'); el.querySelector('span').textContent = 'Reading out loud...';
@@ -1954,7 +2033,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
       const len = recLen();
       stopRec(); chatUI.rec = null;
       thread(st.chat).push({ from: 'me', voice: true, len, text: r.words.join(' '), time: 'Now' });
-      renderChat(); return toast('Voice message sent.', true);
+      renderChat(); if (!V2()) toast('Voice message sent.', true); return;
     }
 
     // Call screens
@@ -2055,9 +2134,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   };
   $call.addEventListener('pointerup', endDrag);
   $call.addEventListener('pointercancel', endDrag);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && st.pv) { const x = document.querySelector('#pview .pv-x'); if (x) x.click(); }
-  });
   $call.addEventListener('keydown', (e) => {
     if (st.callMin && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); st.callMin = false; render(); }
   });
@@ -2075,7 +2151,6 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     if (!text) return;
     thread(st.chat).push({ from: 'me', text, time: 'Now' });
     renderChat(); const n = $('chin'); if (n) n.focus();
-    if (V2()) toast('Message sent.', true);
   });
 
   $phone.addEventListener('input', (e) => {
@@ -2097,6 +2172,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     ui.query = e.target.value;
     const r = $('results');
     if (r) r.innerHTML = results(ui.query);
+    const fc = $('favcontacts'); if (fc) fc.innerHTML = favContactsHtml();
   });
 
   $('v-before').addEventListener('click', () => { st.before = true; resetSearch(); render(); });
@@ -2107,7 +2183,7 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
     Object.assign(st, {
       before: false, simple: false, svName: 'Simple View', tabs: { updates: false, communities: false },
       call: null, phase: null, sharing: false, shareConfirm: false, dnd: null, promoSeen: false, readSteps: true,
-      ts: 2, pv: null, fwd: null, callMin: false, miniPos: null, ver: TEST ? TEST_VER : st.ver,
+      ts: 2, fwd: null, callMin: false, miniPos: null, favs: [...FAV_START], ver: TEST ? TEST_VER : st.ver,
       // Test mode starts on standard Chats with the Try Simple View banner; the demo starts in Settings.
       tab: TEST ? 'chats' : 'you', sheet: TEST ? null : ['root']
     });
@@ -2132,10 +2208,14 @@ body.test .meta, body.test .where, body.test .nametest, body.test .replay { disp
   // Version 1 / Version 2 switch (stays on the same screen where it can)
   $('ver').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ver]'); if (!b) return;
-    st.ver = +b.dataset.ver; st.callMin = false; st.pv = null; st.fwd = null;
+    st.ver = +b.dataset.ver; st.callMin = false; st.fwd = null;
     if (st.chat && st.call) closeChat();
     if (st.call) cs.sheet = null;
     render();
+  });
+  $('stw').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stw]'); if (!b) return;
+    st.stw = b.dataset.stw; render();
   });
   $('jump').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) jump(b.dataset.go); });
   function fromHash() {
